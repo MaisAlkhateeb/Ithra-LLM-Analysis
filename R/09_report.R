@@ -20,10 +20,11 @@ local({
     "M4G/gender_forest" = "Adjusted gender contrasts",
     "M4H/figure_10_item_probabilities" = "Exploratory probabilities",
     "M4H/figure_11_country_intercepts" = "Country effects",
+    "M4G/hierarchical/predictive_checks" = "Hierarchical Bayesian model checks",
     "M4H/imputation_comparison" = "Imputation sensitivity",
     "M4D/Agreement_heatmaps" = "Country heatmaps"
   )
-  optional <- c("M4D/Prevalence_comparison","M4H/figure_10_item_probabilities",
+  optional <- c("M4G/hierarchical/predictive_checks","M4D/Prevalence_comparison","M4H/figure_10_item_probabilities",
                 "M4H/figure_11_country_intercepts","M4H/imputation_comparison")
   keys <- names(parts)
   files <- file.path("output",paste0(keys,".pdf"))
@@ -35,6 +36,18 @@ local({
   # A PDF left by an earlier cohort must never enter a new analysis.
   if (!file.exists(outpath("M4H/predictive_summary.csv")))
     keep[startsWith(keys,"M4H/figure_")] <- FALSE
+  h <- keys=="M4G/hierarchical/predictive_checks"
+  if (keep[h]) {
+    completed <- file.path("output","run_info","posterior-full.txt")
+    folder <- dirname(files[h])
+    deps <- file.path(folder,c(paste0("chain_",1:4,".rds"),"predictive_summary.csv"))
+    if (!all(file.exists(c(deps,completed))) ||
+        file.mtime(files[h])<max(file.mtime(deps)) ||
+        file.mtime(completed)<file.mtime(files[h])) {
+      keep[h] <- FALSE
+      message("Skipped an incomplete or outdated hierarchical figure. Repeat posterior-full.")
+    }
+  }
   mi <- outpath("M4H/sensitivity.csv")
   if (keep[keys=="M4H/imputation_comparison"]) {
     valid <- FALSE
