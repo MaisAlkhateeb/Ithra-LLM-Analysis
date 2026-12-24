@@ -96,8 +96,50 @@ Run these explicitly. They are independent of the primary calculations.
 | mixed | Separate mixed regressions for gender contrasts |
 | bayes | Four-chain country-intercept model of observed item counts |
 | posterior | Chain diagnostics, replicated counts and model figures after bayes |
+| bayes-check | Synthetic integration and dependence tests |
+| bayes-full | Country, country-by-item and participant effects |
+| posterior-full | Sampling diagnostics and two predictive checks for the hierarchical model |
+| bayes-holdout | Independent comparison on participants excluded from both training sets |
 
 Re-run `tables` and `report` after `posterior`. Re-run `report` after `mi-plot`. Inspect the diagnostics before interpreting any model.
+
+## Hierarchical Bayesian item model
+
+Use a CPU with a working R development toolchain, make and a C++ compiler. Run these commands from the project root in an allocated Linux shell. The first two preparation stages need the private workbooks. They can be skipped when the current FY2027 cache is already present. Leave ITHRA_CHAINS at 1 on a single CPU. Set it to 4 only when four cores are allocated.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export ITHRA_CHAINS=1
+Rscript --vanilla install.R bayes
+bash server/start.sh --local --no-publish bayes-check
+bash server/start.sh --local --no-publish M4A M4B
+bash server/start.sh --local --no-publish bayes-full
+bash server/start.sh --local --no-publish posterior-full
+bash server/start.sh --local --no-publish bayes-holdout
+```
+
+The new fit uses unweighted, observed item agreement. Each person contributes four to six valid binary responses, with DK omitted item by item. Neither multiple imputation nor the four-endorsement classification enters this likelihood. The original `bayes` and `posterior` stages remain available. For a side-by-side comparison on the fitted sample, run those stages once before `posterior-full`. Reuse compatible baseline results where available. The holdout job fits both versions independently.
+
+For respondent i in country c, the log odds of agreeing with item j equal `mu[j] + country[c] + interaction[c,j] + person[i]`. All six item intercepts have independent normal priors with mean zero and SD 2.5. The three random effects are independent zero-mean normals with separate SDs. Their half-normal prior scales are 1 for country, 1 for country by item and 2 for person. A numerical guard rejects person SDs above 8. The interaction lets item rankings vary by country. The shared person effect accounts for correlation among answers from the same respondent.
+
+The code integrates the country intercept analytically and the participant intercept numerically over each person's joint responses. It samples the item intercepts, country-specific logits and variance parameters. This avoids saving identifiable individual effects. One synthetic test compares this likelihood and its gradient with direct integration over all 22 allowable response masks. The pilot checks the gradient again and halves the integration step to check numerical accuracy on the actual sample.
+
+Four Hamiltonian Monte Carlo chains each use 2,000 warmup and 2,000 retained draws. Parallelism changes how many chains run at once. Each completed chain is saved separately. Repeat the fit command after an interruption to reuse completed compatible chains. Allow one active fit per output folder. A mismatched chain stops the job. Keep earlier runs separate.
+
+### What to examine
+
+Read the following files under `output/M4G/hierarchical/`. The old country-only results remain in their original folders. All generated files stay on approved research storage.
+
+| File | Interpretation |
+|---|---|
+| `pilot.csv`, `chain_diagnostics.csv` | Numerical checks, acceptance and energy errors |
+| `parameter_diagnostics.csv`, `random_effect_sd.csv` | Posterior means, 95% intervals, rank-based R-hat, bulk and tail ESS. Review R-hat at least 1.01, either ESS below 400 or nonfinite diagnostics. |
+| `model_comparison.csv` | Absolute error in percentage points across the 300 cells. Includes the old fit only if all observed country and item counts match. |
+| `predictive_cells.csv`, `predictive_counts.csv` | Country and item counts, plus 18 categories of endorsements among people answering four, five or six items |
+| `predictive_summary.csv`, `predictive_checks.pdf` | Replications preserve each person's observed items and country, drawing a fresh shared effect per person. Inspect both discrepancy measures. A tail fraction of zero means no replicate reached the observed discrepancy. |
+| `holdout/holdout_scores.csv`, `holdout/holdout_items.csv`, `holdout/holdout_diagnostics.csv` | Both models fit the same training set. A fixed split holds out about 20% of people within each country, keeping all their answers together. Lower Brier error per valid item and higher mean joint log probability per person favour a model. |
+
+The full sample checks measure fit to the observed data. The internal holdout assesses new participants in these same countries. It cannot establish performance in a new country or explain why a respondent chose DK. Review the 18 count categories even when country averages fit well. The two models differ in priors as well as random effects. Attribution to a single change would require further comparisons.
 
 ## Data access
 

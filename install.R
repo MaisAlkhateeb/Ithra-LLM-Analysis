@@ -1,7 +1,7 @@
 # Voluntary setup. Run on a login node that permits package installation.
 local({
   groups <- list(excel="zip",import="readxl",impute="mice",cfa=c("lavaan","semTools"),
-                 mixed="lme4",report="qpdf")
+                 mixed="lme4",report="qpdf",bayes=c("Rcpp","posterior"))
   args <- commandArgs(trailingOnly=TRUE)
   if (!length(args)) args <- names(groups)
   if (!all(args %in% names(groups))) stop("Choose groups from ",paste(names(groups),collapse=", "))

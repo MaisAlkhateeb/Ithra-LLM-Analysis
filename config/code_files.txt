@@ -43,11 +43,15 @@ R/07b_bayesian.R
 R/07b_hmc_functions.R
 R/07c_gender_figure.R
 R/07d_paired_adjusted.R
+R/07e_hierarchical.R
+R/07f_bayes_fit.R
 R/08a_sensitivity.R
 R/08b_posterior.R
 R/08c_mixed.R
 R/08d_model_figures.R
 R/08e_imputation_figure.R
+R/08f_hierarchical_checks.R
+R/08g_hierarchical_holdout.R
 R/09_overview.R
 R/09_report.R
 R/09_tables.R
@@ -60,5 +64,6 @@ server/start.sh
 server/stage.slurm
 tests/check.R
 tests/paired.R
+tests/hierarchical.R
 docs/server.md
 docs/publishing.md

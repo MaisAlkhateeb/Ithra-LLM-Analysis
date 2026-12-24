@@ -21,7 +21,7 @@ for s in "$@"; do
     prepare) jobs+=(M4A M4B Excel M4C check) ;;
     paired) jobs+=(M4A M4B models verify workbook) ;;
     observed) jobs+=(M4D verify workbook M4E M4F bootstrap figures M4G M4H tables report) ;;
-    workbook|models|verify|adjusted|M4A|M4B|Excel|M4C|MI-ordinal|MI-pmm|M4D|comparison|weights|M4E|CFA|M4F|bootstrap|figures|M4G|bayes|M4H|posterior|mixed|mi-plot|tables|report|check) jobs+=("$s") ;;
+    workbook|models|verify|adjusted|M4A|M4B|Excel|M4C|MI-ordinal|MI-pmm|M4D|comparison|weights|M4E|CFA|M4F|bootstrap|figures|M4G|bayes|bayes-check|bayes-full|posterior-full|bayes-holdout|M4H|posterior|mixed|mi-plot|tables|report|check) jobs+=("$s") ;;
     *) echo "Unknown stage $s. See README.md" >&2; exit 2 ;;
   esac
 done
