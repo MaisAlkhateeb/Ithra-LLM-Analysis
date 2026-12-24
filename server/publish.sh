@@ -5,12 +5,16 @@ umask 077
 export LC_ALL=C
 die() { printf 'Stopped. %s\n' "$*" >&2; exit 1; }
 usage() {
-  printf '%s\n' 'bash server/publish.sh [--dry-run | --publish [--first-empty]]'
+  printf '%s\n' 'bash server/publish.sh [--dry-run | --publish [--first-empty] | --publish-reviewed TREE]'
 }
 action=dry
 first_empty=0
 case "${1:---dry-run}" in
   --dry-run) [[ $# -le 1 ]] || { usage; exit 2; } ;;
+  --publish-reviewed)
+    [[ $# == 2 && $2 =~ ^[0-9a-f]{40}$ ]] || { usage; exit 2; }
+    action=reviewed
+    approved_tree=$2 ;;
   --publish)
     action=publish
     if [[ $# == 2 && $2 == --first-empty ]]; then first_empty=1
@@ -99,13 +103,18 @@ check_map() {
 check_map config/regions.csv 'Country,Region'
 check_map config/columns.csv 'Group,Construct,Column,Field'
 tree=$(safe_git write-tree)
-printf 'Private source project %s\nApproved files %d\nSnapshot %s\n' "$repo" "${#paths[@]}" "$tree"
+printf 'Code-only source project %s\nApproved files %d\nSnapshot %s\n' "$repo" "${#paths[@]}" "$tree"
 safe_git ls-files
 if [[ $action == dry ]]; then
   echo 'Local dry run complete. No network access or upload.'
   exit 0
 fi
 
+# The automatic launcher can only publish to a private destination. Public
+# publication requires the exact snapshot displayed by a previous dry run.
+if [[ $action == reviewed ]]; then
+  [[ $tree == "$approved_tree" ]] || die 'The approved snapshot differs. Check the source manifest again.'
+fi
 command -v gh >/dev/null || die 'Install GitHub CLI on the login node.'
 verify_account() {
   [[ $(gh api user --jq .login) == "$owner" ]] || die "Sign in to github.com as $owner."
@@ -116,7 +125,13 @@ repo_info() {
 check_info() {
   local full visibility private archived fork push id branch
   IFS=$'\t' read -r full visibility private archived fork push id branch <<< "$1"
-  [[ $full == "$repo" && $visibility == private && $private == true && $archived == false &&
+  if [[ $action == reviewed ]]; then
+    [[ $id == 1509452504 && $visibility == public && $private == false && $branch == main ]] ||
+       die 'Reviewed publication is limited to the original public project.'
+  else
+    [[ $visibility == private && $private == true ]] || die 'Automatic publication requires a private repository.'
+  fi
+  [[ $full == "$repo" && $archived == false &&
      $fork == false && $push == true && $id =~ ^[0-9]+$ ]] || die 'Repository identity, visibility or permission check failed.'
   if [[ -n ${repo_id:-} ]]; then
     [[ $repo_id == "$id" ]] || die 'Repository identity changed during validation.'
@@ -127,7 +142,8 @@ check_info() {
 verify_account
 created=0
 if ! metadata=$(repo_info 2>"$tmp/api_error"); then
-  grep -Fq '(HTTP 404)' "$tmp/api_error" || die 'Repository lookup failed. Check authentication and connectivity.'
+  [[ $action != reviewed ]] || die 'Existing public repository is unavailable.'
+  grep -Fq '(HTTP 404)'  "$tmp/api_error" || die 'Repository lookup failed. Check authentication and connectivity.'
   (( first_empty == 0 )) || die 'The empty-repository option requires an existing repository.'
   gh repo create "$repo" --private
   created=1
@@ -138,6 +154,7 @@ refs=$(safe_git ls-remote --refs "$url") || die 'Could not read remote refs.'
 parents=()
 old=
 if [[ -z $refs ]]; then
+  [[ $action != reviewed ]] || die 'Expected the existing main branch.'
   (( created || first_empty )) || die 'Existing empty repository. Use --publish --first-empty for its first snapshot.'
 else
   (( !created && !first_empty )) || die 'A branch or tag exists. The first snapshot was cancelled.'
@@ -154,6 +171,10 @@ else
     allow_path "$f" && [[ -v "seen[$f]" ]] || die 'Remote files outside this manifest. No deletion attempted.'
   done < "$tmp/tracked"
   if [[ $(safe_git rev-parse "$old^{tree}") == "$tree" ]]; then echo 'Already up to date.'; exit 0; fi
+  if [[ $action == reviewed ]]; then
+    [[ $old == 5113bf188a29c4938296746657b935a8987ca1cb ]] ||
+      die 'The public branch changed since this revision was prepared. Review new commits first.'
+  fi
   [[ $(safe_git log -1 --format=%s "$old") == 'Update managed Ithra R source' ]] ||
     die 'The last change was outside this publisher. Review it before updating.'
   parents=(-p "$old")
@@ -169,4 +190,4 @@ if [[ -n $old ]]; then [[ $default_branch == main ]] || die 'Default branch chan
 safe_git push "$url" "$commit:refs/heads/main"
 [[ $(safe_git ls-remote "$url" refs/heads/main | cut -f1) == "$commit" ]] || die 'Please verify main manually.'
 check_info "$(repo_info)"
-printf 'Verified private main at %s\nhttps://github.com/%s\n' "$commit" "$repo"
+printf 'Verified main at %s\nhttps://github.com/%s\n' "$commit" "$repo"
