@@ -11,7 +11,7 @@ diag_table <- require_csv("M4H/chain_diagnostics.csv")
 pp <- require_csv("M4H/predictive_cells.csv")
 pp_summary <- require_csv("M4H/predictive_summary.csv")
 idx <- match(paste(cells$country,cells$item), paste(pp$country,pp$item))
-stopifnot(identical(a$item,items), nrow(cells)==300L, sum(cells$valid_n)==194269L,
+stopifnot(identical(a$item,items), nrow(cells)==300L, sum(cells$valid_n)==193488L,
           !anyNA(idx), !anyDuplicated(idx), all(cells$valid_n==pp$valid_n[idx]),
           all(cells$agree_n==pp$observed_n[idx]), nrow(diag_table)==4L,
           all(diag_table$kept==2000L), all(diag_table$warmup==2000L))
@@ -37,7 +37,7 @@ plot_items <- function() {
   on.exit(dev.off(),add=TRUE)
   canvas()
   txt(4,94,"Observed and modelled item endorsement",1.8,2)
-  txt(4,88,"Unweighted analysis   /   33,102 eligible AI users   /   194,269 observed ratings",1.06,1,gray)
+  txt(4,88,"Unweighted analysis   /   32,787 eligible AI users   /   193,488 observed ratings",1.06,1,gray)
   if (nzchar(caution)) txt(96,88,caution,1,2,accent,1)
   lab <- c("Share intimate details", "Humanlike interaction", "Feel less alone",
            "Improved offline interactions", "Less need for human contact", "Feel understood")

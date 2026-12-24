@@ -1,51 +1,51 @@
 Country,Region
-Algeria,Arab countries
-Egypt,Arab countries
-Jordan,Arab countries
-Kuwait,Arab countries
-Morocco,Arab countries
-Saudi Arabia,Arab countries
-UAE,Arab countries
-China,Eastern Asia (non-Arab)
-Indonesia,Eastern Asia (non-Arab)
-Japan,Eastern Asia (non-Arab)
-Malaysia,Eastern Asia (non-Arab)
-Philippines,Eastern Asia (non-Arab)
-Singapore,Eastern Asia (non-Arab)
-South Korea,Eastern Asia (non-Arab)
-Thailand,Eastern Asia (non-Arab)
-Vietnam,Eastern Asia (non-Arab)
-Bangladesh,Western Asia (non-Arab)
-Georgia,Western Asia (non-Arab)
-India,Western Asia (non-Arab)
-Pakistan,Western Asia (non-Arab)
-Sri Lanka,Western Asia (non-Arab)
-Turkey,Western Asia (non-Arab)
-Uzbekistan,Western Asia (non-Arab)
-France,Western Europe
-Germany,Western Europe
-Italy,Western Europe
-Sweden,Western Europe
-Switzerland,Western Europe
-United Kingdom,Western Europe
-Bulgaria,Eastern Europe
-Estonia,Eastern Europe
-Poland,Eastern Europe
+Australia,East Asia & Pacific
+China,East Asia & Pacific
+Indonesia,East Asia & Pacific
+Japan,East Asia & Pacific
+Malaysia,East Asia & Pacific
+Philippines,East Asia & Pacific
+Singapore,East Asia & Pacific
+South Korea,East Asia & Pacific
+Thailand,East Asia & Pacific
+Vietnam,East Asia & Pacific
+Bulgaria,Europe & Central Asia
+Estonia,Europe & Central Asia
+France,Europe & Central Asia
+Georgia,Europe & Central Asia
+Germany,Europe & Central Asia
+Italy,Europe & Central Asia
+Poland,Europe & Central Asia
+Sweden,Europe & Central Asia
+Switzerland,Europe & Central Asia
+Turkey,Europe & Central Asia
+United Kingdom,Europe & Central Asia
+Uzbekistan,Europe & Central Asia
+Argentina,Latin America & Caribbean
+Brazil,Latin America & Caribbean
+Chile,Latin America & Caribbean
+Colombia,Latin America & Caribbean
+Dominican Republic,Latin America & Caribbean
+Guatemala,Latin America & Caribbean
+Mexico,Latin America & Caribbean
+Peru,Latin America & Caribbean
+Algeria,"Middle East, North Africa, Afghanistan & Pakistan"
+Egypt,"Middle East, North Africa, Afghanistan & Pakistan"
+Jordan,"Middle East, North Africa, Afghanistan & Pakistan"
+Kuwait,"Middle East, North Africa, Afghanistan & Pakistan"
+Morocco,"Middle East, North Africa, Afghanistan & Pakistan"
+Pakistan,"Middle East, North Africa, Afghanistan & Pakistan"
+Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan"
+UAE,"Middle East, North Africa, Afghanistan & Pakistan"
 Canada,North America
 United States,North America
-Argentina,Latin America and Caribbean
-Brazil,Latin America and Caribbean
-Chile,Latin America and Caribbean
-Colombia,Latin America and Caribbean
-Dominican Republic,Latin America and Caribbean
-Guatemala,Latin America and Caribbean
-Mexico,Latin America and Caribbean
-Peru,Latin America and Caribbean
-Côte d'Ivoire,Africa (non-Arab)
-Ethiopia,Africa (non-Arab)
-Ghana,Africa (non-Arab)
-Kenya,Africa (non-Arab)
-Mozambique,Africa (non-Arab)
-Nigeria,Africa (non-Arab)
-South Africa,Africa (non-Arab)
-Australia,Oceania
+Bangladesh,South Asia
+India,South Asia
+Sri Lanka,South Asia
+Côte d'Ivoire,Sub-Saharan Africa
+Ethiopia,Sub-Saharan Africa
+Ghana,Sub-Saharan Africa
+Kenya,Sub-Saharan Africa
+Mozambique,Sub-Saharan Africa
+Nigeria,Sub-Saharan Africa
+South Africa,Sub-Saharan Africa

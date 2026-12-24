@@ -6,7 +6,7 @@ d <- m4d_setup(study())
 groups <- m4d_groups(d)
 put4 <- function(x,name) write_out(x,paste0("M4D/",name,".csv"))
 
-# Demographics. Match the manuscript's population SD of age, including the age-85 group.
+# Demographics. Match the manuscript's population SD of age, ages 18-84.
 e <- tolower(trimws(as.character(d$Education)))
 edu <- ifelse(grepl("^(1$|primary|lower)",e),1L,
        ifelse(grepl("^(2$|secondary)",e),2L,
@@ -20,9 +20,9 @@ dem <- do.call(rbind,lapply(groups,function(g) {
   counts <- c(table(factor(d$Gender[ix],levels=m4d_genders)),
               table(factor(d$AgeGroup[ix],levels=m4d_bands)),
               table(factor(edu[ix],levels=1:5)))
-  stopifnot(sum(counts[1:2])==length(ix),sum(counts[3:7])==length(ix),
-            sum(counts[8:12])==length(ix))
-  names(counts) <- c(m4d_genders,"Age18_24","Age25_54","Age55_64","Age65_84","Age85",
+  stopifnot(sum(counts[1:2])==length(ix),sum(counts[3:8])==length(ix),
+            sum(counts[9:13])==length(ix))
+  names(counts) <- c(m4d_genders,"Age18_24","Age25_34","Age35_44","Age45_54","Age55_64","Age65_84",
                      "Primary_lower","Secondary","Tertiary","Advanced_tertiary","Prefer_not_to_say")
   p <- 100*counts/length(ix)
   names(p) <- paste0(names(p),"_pct")
@@ -32,8 +32,7 @@ dem <- do.call(rbind,lapply(groups,function(g) {
              Age_SD_population=sqrt(mean((a-mean(a))^2)),as.list(p[-(1:2)]),as.list(counts),
              row.names=NULL)
 }))
-stopifnot(dem$Male_n[1]==16972L,dem$Female_n[1]==16130L,dem$Age85_n[1]==1L,
-          dem$Secondary_n[1]==17602L,round(dem$Age_mean[1],2)==37.49)
+stopifnot(dem$Male_n[1]+dem$Female_n[1]==32787L,all(dem$Total_N==dem$Valid_LLM_N))
 put4(dem,"Table1_by_region_country")
 
 # Observed item agreement, separate four-option counts, age x gender breakdown.
@@ -83,21 +82,21 @@ cm <- cor(r4[pcols4],method="pearson")
 dimnames(cm) <- list(m4d_items,m4d_items)
 put4(data.frame(Item=m4d_items,cm,row.names=NULL),"country_level_Pearson")
 
-# Unadjusted gender contrasts use valid item denominators and six observed ratings for the total.
+# Unadjusted gender contrasts use valid item denominators and four to six ratings for the mean.
 sex <- a4[a4$Level=="Overall" & a4$Gender!="All" & a4$AgeGroup=="All",]
 gs <- function(gender) {
   v <- sex[sex$Gender==gender,]
-  score <- d$Total[d$Gender==gender & !is.na(d$Total)]
-  data.frame(Outcome=c(m4d_items,"Total"),Units=c(rep("Agreement percentage",6),"Score points"),
+  score <- d$Score[d$Gender==gender]
+  data.frame(Outcome=c(m4d_items,"Score"),Units=c(rep("Agreement percentage",6),"Score points"),
              Valid_n=c(v$Valid_n,length(score)),Agree_n=c(v$Agree_n,NA_integer_),
              Estimate=c(v$Agree_pct,mean(score)),SD_score=c(rep(NA_real_,6),sd(score)))
 }
 sc <- merge(gs("Male"),gs("Female"),by=c("Outcome","Units"),suffixes=c("_male","_female"))
 sc$Female_minus_male <- sc$Estimate_female-sc$Estimate_male
-sc$Difference_units <- ifelse(sc$Outcome=="Total","Score points","Percentage points")
-put4(sc[match(c(m4d_items,"Total"),sc$Outcome),],"gender_contrasts")
+sc$Difference_units <- ifelse(sc$Outcome=="Score","Score points","Percentage points")
+put4(sc[match(c(m4d_items,"Score"),sc$Outcome),],"gender_contrasts")
 
-# Observed score and all six exploratory endorsement thresholds.
+# Secondary complete-case mean and all six exploratory endorsement thresholds.
 stopifnot(sum(!is.na(d$Total))==30075L,
           isTRUE(all.equal(as.numeric(d$Total),as.numeric(rowSums(d[m4d_items])))))
 sum4 <- list()
@@ -107,7 +106,7 @@ for (g in groups) for (sx in c("All",m4d_genders)) {
   ix <- g$ix
   if (sx!="All") ix <- ix[d$Gender[ix]==sx]
   ok <- ix[!is.na(d$Total[ix])]
-  y <- d$Total[ok]
+  y <- d$Score[ok]
   endorse <- rowSums(d[ok,m4d_items,drop=FALSE]>=3)
   k <- k+1L
   sum4[[k]] <- data.frame(Level=g$Level,Region=g$Region,Country=g$Country,Gender=sx,

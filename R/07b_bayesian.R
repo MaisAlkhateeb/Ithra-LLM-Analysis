@@ -2,7 +2,7 @@
 source("R/common.R")
 source("R/07b_hmc_functions.R")
 dat <- hmc_cells(study())
-stopifnot(sum(dat$n)==194269L, nrow(dat$n)==50L)
+stopifnot(sum(dat$n)==193488L, nrow(dat$n)==50L)
 write_out(data.frame(country=rep(rownames(dat$n),6),
                      item=rep(colnames(dat$n),each=nrow(dat$n)),
                      agree_n=c(dat$y), valid_n=c(dat$n)), "M4G/hmc_cells.csv")

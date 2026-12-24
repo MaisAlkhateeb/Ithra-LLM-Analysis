@@ -1,7 +1,7 @@
 # Shared M4D routines. Source via 04_prevalence.R or 04w_weight_check.R.
 # d contains analytic ratings 1..4 in increasing order of agreement and NA for DK.
 m4d_items <- paste0("R", 7:12)
-m4d_bands <- c("18-24","25-54","55-64","65-84","85+")
+m4d_bands <- age_names[1:6]
 m4d_genders <- c("Male","Female")
 m4d_focus <- c("Egypt","India","Nigeria")
 
@@ -10,15 +10,15 @@ m4d_setup <- function(d) {
   d$Country <- as.character(d$Country)
   d$Region <- as.character(d$Region)
   d$Gender <- as.character(d$Gender)
-  d$AgeGroup <- as.character(cut(d$Age, c(17,24,54,64,84,Inf), labels = m4d_bands))
+  d$AgeGroup <- ages(d$Age)
   ratings <- as.matrix(d[m4d_items])
-  stopifnot(nrow(d) == 33102L, !anyDuplicated(d$ID), !anyNA(d$ID),
+  stopifnot(nrow(d) == 32787L, !anyDuplicated(d$ID), !anyNA(d$ID),
             !anyNA(d$Region), !anyNA(d$Country), all(nzchar(d$Region)), all(nzchar(d$Country)),
-            length(unique(d$Country)) == 50L, length(unique(d$Region)) == 9L,
-            all(d$Gender %in% m4d_genders), all(d$Age >= 18 & d$Age <= 85),
+            length(unique(d$Country)) == 50L, length(unique(d$Region)) == 7L,
+            all(d$Gender %in% m4d_genders), all(d$Age >= 18 & d$Age <= 84),
             all(!is.na(d$AgeGroup)), is.numeric(ratings),
             all(is.na(ratings) | ratings %in% 1:4),
-            all(rowSums(!is.na(ratings)) > 0L), sum(!is.na(ratings)) == 194269L,
+            all(rowSums(!is.na(ratings)) >= 4L), sum(!is.na(ratings)) == 193488L,
             all(colSums(table(d$Region,d$Country) > 0L) == 1L))
   d
 }
@@ -37,7 +37,7 @@ m4d_groups <- function(d) {
       g[[length(g)+1L]] <- add("Country",region,country,ir[d$Country[ir] == country])
     }
   }
-  stopifnot(length(g)==60L)
+  stopifnot(length(g)==58L)
   g
 }
 
@@ -70,12 +70,16 @@ m4d_agreement <- function(d, groups, weights=NULL) {
                     Agree_n=agree, Agree_pct=m4d_pct(agree,n),
                     Display=ifelse(n==0,"No valid answers",ifelse(n<30,"Small base","Shown")),
                     row.names=NULL)
+    z$Strong_pct <- m4d_pct(z$Strongly_agree_n,n)
     if (!is.null(weights)) {
       wi <- weights[ix]
       z$Valid_weight <- colSums(valid[ix,,drop=FALSE] * wi)
       z$Agree_weight <- colSums(yes[ix,,drop=FALSE] * wi)
       z$Weighted_pct <- m4d_pct(z$Agree_weight,z$Valid_weight)
       z$Difference_pp <- z$Weighted_pct-z$Agree_pct
+      z$Strong_weight <- colSums((y==4) * wi,na.rm=TRUE)
+      z$Strong_weighted_pct <- m4d_pct(z$Strong_weight,z$Valid_weight)
+      z$Strong_difference_pp <- z$Strong_weighted_pct-z$Strong_pct
       w2 <- colSums(valid[ix,,drop=FALSE] * wi^2)
       z$Kish_effective_n <- ifelse(w2>0,z$Valid_weight^2/w2,NA_real_)
     }
@@ -86,9 +90,9 @@ m4d_agreement <- function(d, groups, weights=NULL) {
   rownames(z) <- NULL
   stopifnot(all(z$Agree_n==z$Strongly_agree_n+z$Somewhat_agree_n),
             all(z$Valid_n==z$Agree_n+z$Strongly_disagree_n+z$Somewhat_disagree_n),
-            all(z$Valid_n+z$DK_n==z$Eligible_n), nrow(z)==6480L)
+            all(z$Valid_n+z$DK_n==z$Eligible_n), nrow(z)==length(groups)*nrow(strata)*6L)
   totals <- z[z$Level=="Overall" & z$AgeGroup=="All" & z$Gender=="All",]
-  stopifnot(sum(totals$Valid_n)==194269, sum(totals$DK_n)==4343)
+  stopifnot(sum(totals$Valid_n)==193488, sum(totals$DK_n)==3234)
   for (level in c("Region","Country")) {
     for (age in c(TRUE,FALSE)) for (gender in c(TRUE,FALSE)) {
       s <- z[z$Level==level & (z$AgeGroup=="All")==age & (z$Gender=="All")==gender,]

@@ -1,5 +1,5 @@
 # Run from the project folder in RStudio or via Rscript R/<file>.R.
-# Only the optional comparison reads weight values from the private cache.
+# The paired analysis reads weight values from the private cache.
 options(stringsAsFactors=FALSE, scipen=99, warnPartialMatchDollar=TRUE)
 if (!file.exists("config/columns.csv")) stop("Open Ithra.Rproj, or change directory to the Ithra_R folder.")
 need <- function(pkg) {
@@ -21,11 +21,11 @@ config <- csv_in("config/columns.csv")
 regions <- csv_in("config/regions.csv")
 raw_items <- paste0("Q2026_LLMDEPENDr",7:12)
 items <- paste0("R",7:12)
-age_breaks <- c(18,25,55,65,85,Inf)
-age_names <- c("18-24","25-54","55-64","65-84","85+")
+age_breaks <- c(18,25,35,45,55,65,85,Inf)
+age_names <- c("18-24","25-34","35-44","45-54","55-64","65-84","85+")
 ages <- function(x) as.character(cut(x,breaks=age_breaks,labels=age_names,right=FALSE))
 pct <- function(num,den) {ans <- 100*num/den; ans[!is.finite(ans)] <- NA_real_; ans}
-cache <- function(name) {dir.create("_cache",showWarnings=FALSE); file.path("_cache",paste0(name,".rds"))}
+cache <- function(name) {dir.create("_cache/fy27",recursive=TRUE,showWarnings=FALSE); file.path("_cache/fy27",paste0(name,".rds"))}
 put <- function(x,name) saveRDS(x,cache(name),compress=FALSE)
 get_cache <- function(name) {
   if(!file.exists(cache(name))) stop("Missing ",name,". Run the preceding preparation stage first.")

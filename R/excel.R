@@ -121,7 +121,7 @@ make_excel <- function(valid,pack=zip_excel,root=tempfile("ithra_excel_")){
   dest <- excel_container(root,sheet)
   on.exit(if(identical(pack,zip_excel)) unlink(root,recursive=TRUE))
   idx <- if(valid) which(get_cache("selection")$Eligible) else seq_len(40002)
-  stopifnot(length(idx)==if(valid)33102 else 40002)
+  stopifnot(length(idx)==if(valid)32787 else 40002)
   widths <- pmin(40,pmax(20,nchar(config$Column)+4))
   widths[c(1,4,5,9,11,13,14,18:23)] <- c(21,52,47,42,37,30,39,rep(37,6))
   for(i in 1:2){
@@ -132,9 +132,9 @@ make_excel <- function(valid,pack=zip_excel,root=tempfile("ithra_excel_")){
   }
   guide <- data.frame(Topic=c("Sample","Eligibility","Partial responses","Labels","Codes","Pink columns",
         "Response key","Score policy","Online friend ratio","Age and geography","Blank cells","Survey source"),
-    Explanation=c(if(valid) "33,102 eligible prior AI users across 50 countries." else "All 40,002 survey respondents across 50 countries.",
-      "Prior AI use = Yes, age 18–85 inclusive and at least one valid response to R7–R12. Consistency flags do not remove anyone.",
-      "30,075 complete and 3,027 partial cases are eligible. The 92 people with six DK responses are in the full survey only.",
+    Explanation=c(if(valid) "32,787 eligible prior AI users across 50 countries." else "All 40,002 survey respondents across 50 countries.",
+      "Prior AI use = Yes, age 18–84 inclusive and at least four valid responses to R7–R12. Consistency flags do not remove anyone.",
+      "30,075 complete and 2,712 partial cases are eligible. The 92 people with six DK responses are in the full survey only.",
       "Rows 1–3 show groups, constructs and column names. Data start on row 4. Both tabs use the same respondent IDs and order.",
       "Recorded values, including DK. On R7–R12, 1 means strongly agree, 4 strongly disagree and 5 don’t know. No imputed values.",
       "Residence uses one country-specific field. Online languages keep every coded selection separated by a vertical bar.",
@@ -152,7 +152,7 @@ make_excel <- function(valid,pack=zip_excel,root=tempfile("ithra_excel_")){
   f <- read_tab("M4A/eligibility_by_country.csv")
   sheetXML(dest(7),f,c(34,29,pmax(15,nchar(names(f)[-(1:2)])+3)),"147977",freeze=2)
   sheetXML(dest(8),read_tab("M4B/online_languages.csv"),c(36,15,45,15),"8E486A")
-  pack(root,outpath(if(valid)"extracts/Ithra_LLM_33102.xlsx" else "extracts/Ithra_Full_40002.xlsx"))
+  pack(root,outpath(if(valid)"extracts/Ithra_LLM_32787.xlsx" else "extracts/Ithra_Full_40002.xlsx"))
 }
 excel_container <- function(root,sheet) {
   stopifnot(length(sheet)==8L)

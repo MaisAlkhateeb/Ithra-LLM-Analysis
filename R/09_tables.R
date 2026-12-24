@@ -10,10 +10,17 @@ local({
   Ftab <- function(f) rd(paste0("M4F/",f))
   main <- D("Table1_by_region_country")
   ov <- D("prevalence_overall")
-  stopifnot(nrow(main)==60, main$Total_N[1]==33102,
-            sum(main$Total_N[main$Level=="Region"])==33102,
-            sum(main$Total_N[main$Level=="Country"])==33102,
-            identical(ov$Item,items),all(ov$Valid_n+ov$DK_n==33102))
+  n <- main$Total_N[1]
+  is_area <- main$Level=="Region"
+  is_country <- main$Level=="Country"
+  stopifnot(n==32787, main$Level[1]=="Overall", sum(is_country)==50, sum(is_area)==7,
+            nrow(main)==1+sum(is_area)+sum(is_country),
+            setequal(main$Region[is_area], regions$Region), setequal(main$Country[is_country],regions$Country),
+            sum(main$Total_N[is_area])==n, sum(main$Total_N[is_country])==n,
+            identical(ov$Item,items),all(ov$Valid_n+ov$DK_n==n),sum(ov$DK_n)==3234)
+  # Keep the World Bank label in the CSV. Abbreviate only on narrow PDF pages.
+  region_label <- function(x) sub("Middle East, North Africa, Afghanistan & Pakistan",
+                                  "MENA, Afghanistan & Pakistan",x,fixed=TRUE)
   int <- function(v) formatC(as.integer(v),format="d",big.mark=",")
   f <- function(v,k=2) sprintf(paste0("%.",k,"f"),v)
   p <- function(v) ifelse(v<.001,"<.001",f(v,3))
@@ -62,24 +69,32 @@ local({
       }
     }
     # Keep all countries with their region, even when the last page has fewer rows.
-    for(part in 1:2) {
-      ix <- if(part==1) 1:31 else 32:60
-      b <- main[ix,]
+    breaks <- which(is_area)[-1]-1L
+    last <- breaks[which.min(abs(breaks-nrow(main)/2))]
+    pages <- list(seq_len(last), seq.int(last+1L,nrow(main)))
+    # The full-file age dictionary also covers people outside this cohort.
+    bands <- unique(ages(18:84))
+    band_cols <- paste0("Age",sub("-","_",bands,fixed=TRUE))
+    pctcols <- paste0(c("Male","Female",band_cols,"Primary_lower","Secondary","Tertiary",
+                        "Advanced_tertiary","Prefer_not_to_say"),"_pct")
+    stopifnot(all(pctcols %in% names(main)))
+    for(part in seq_along(pages)) {
+      b <- main[pages[[part]],]
       stopifnot(b$Level[1]!="Country")
-      page(paste0("TABLE 1     /     ",part," OF 2"),"Demographic characteristics by region and country",
-        "Eligible AI users aged 18 to 85. Each row gives the number of participants and their demographic distribution.")
-      txt <- ifelse(b$Level=="Country",paste0("   ",b$Country),ifelse(b$Level=="Overall","All eligible participants",b$Region))
-      pctcols <- grep("_pct$",names(b),value=TRUE)
+      page(paste0("TABLE 1     /     ",part," OF ",length(pages)),"Demographic characteristics by region and country",
+        "AI users aged 18 to 84 with at least four valid ratings. Regional rows pool respondents in the World Bank FY2027 regions.")
+      txt <- ifelse(b$Level=="Country",paste0("   ",b$Country),ifelse(b$Level=="Overall","All eligible participants",region_label(b$Region)))
       pc <- sapply(b[pctcols],function(q) ifelse(q>0 & q<.05,"<0.1",f(q,1)))
-      tab(96,c("Region and country","Eligible","Male","Female","Mean age","SD","18-24","25-54","55-64","65-84","85","Primary","Secondary","Tertiary","Advanced","Declined"),
+      tab(96,c("Region and country","Eligible","Male","Female","Mean age","SD",bands,"Primary","Secondary","Tertiary","Advanced","Declined"),
           cbind(txt,int(b$Total_N),pc[,1:2],f(b$Age_mean,1),f(b$Age_SD_population,1),pc[,-(1:2)]),
-          c(158,48,39,41,52,35,41,41,41,41,32,47,55,47,54,49),14.7,9.1,which(b$Level!="Country"))
-      note(579,"Gender, age bands and education are row percentages. Mean age and population SD are in years. One eligible respondent was aged 85.")
-      note(596,"Primary includes lower education. Advanced refers to advanced tertiary education. Declined records a preference not to state education.")
+          c(153,44,36,42,49,31,rep(37,length(bands)),43,55,43,51,47),
+          min(16,466/(1+nrow(b))),9.1,which(b$Level!="Country"))
+      note(578,"Gender, age groups and education are row percentages. Mean age and population SD are in years. MENA denotes the Middle East and North Africa.")
+      note(595,"Primary includes lower education. Advanced refers to advanced tertiary education. Declined records a preference not to state education.")
     }
 
-    page("TABLES 2-4","Item agreement and cumulative thresholds",
-         "Agreement combines somewhat and strongly agree. Each item uses its own valid denominator. Thresholds require all six responses.")
+    page("TABLES 2-4","Item agreement and complete-case sensitivity",
+         "Item percentages use valid answers. Tables 3 and 4 restrict the analysis to the 30,075 people who answered all six items.")
     subhead(106,"Table 2    Agreement on each of the six adapted statements")
     tab(119,c("Statement, abbreviated","Eligible","Don't know","Valid","Somewhat","Strongly","Agree, n","Agree, %"),
         cbind(names6,int(ov$Eligible_n),int(ov$DK_n),int(ov$Valid_n),int(ov$Somewhat_agree_n),
@@ -87,52 +102,62 @@ local({
         c(223,71,86,76,88,78,79,80),16.2)
     subhead(253,"Table 3    Agreement on at least the specified number of items")
     t <- D("Table_03_thresholds")
+    stopifnot(all(t$Complete_n==30075),identical(as.integer(t$At_least_items),1:6))
     tab(266,c("Threshold","Complete cases","Met threshold","Percentage"),
         cbind(paste("At least",t$At_least_items,"of 6"),int(t$Complete_n),int(t$People_n),f(t$People_pct)),
-        c(230,130,130,130),16,10,5)
+        c(230,130,130,130),16,10,which(t$At_least_items==4))
     subhead(399,"Table 4    Five highest and five lowest country rates for agreement on at least five items")
     h <- D("Table_04_high_and_low")
     tab(412,c("Country","Rank","Region","Complete cases","Met threshold","Percentage"),
-        cbind(h$Country,h$Rank,h$Region,int(h$Complete_n),int(h$People_n),f(h$People_pct)),
+        cbind(h$Country,h$Rank,region_label(h$Region),int(h$Complete_n),int(h$People_n),f(h$People_pct)),
         c(150,60,210,112,113,112),15.8,10)
-    note(601,"Thresholds are exploratory summaries. They do not establish a diagnosis or a validated cut-off.")
+    note(601,"The highlighted row uses the four-of-six rule in complete cases. Table 4 explores a stricter rule. Neither is a validated diagnostic threshold.")
 
     page("TABLE 4B","Agreement and complete scores by region",
          "The upper table shows agreement as a percentage of valid ratings. The lower table uses only participants with all six ratings.")
     b <- D("Table_04b_regional")
-    b$Region[1] <- "All eligible participants"
+    stopifnot(nrow(b)==sum(is_area)+1L, b$Eligible_n[1]==n, b$Complete_n[1]==30075)
+    stopifnot(all(b$Minimum>=1),all(b$Maximum<=4))
+    b$Region <- region_label(b$Region)
+    b$Region[1] <- "All countries"
     subhead(110,"Item agreement by region")
     tab(124,c("Region","Eligible",items,"Mean %"),
         cbind(b$Region,int(b$Eligible_n),sapply(b[items],f),f(b$Mean_of_six_pct)),c(205,76,rep(65,6),80),18,10,1)
-    note(337,"Mean % is the arithmetic mean of six item percentages. Each region pools individual respondents across its countries.")
-    subhead(363,"Six-item scores and agreement on at least five items")
+    note(337,"Mean % averages the six item percentages. Regional estimates here pool respondents. The paired comparison averages country percentages equally.")
+    subhead(363,"Complete-case sensitivity using scores and agreement on at least five items")
     tab(377,c("Region","Complete","Mean score","Sample SD","Median","Range","5 or 6, n","5 or 6, %"),
-        cbind(b$Region,int(b$Complete_n),f(b$Mean),f(b$SD_sample),b$Median,
-              paste0(b$Minimum,"-",b$Maximum),int(b$At_least_5_n),f(b$At_least_5_pct)),
+        cbind(b$Region,int(b$Complete_n),f(b$Mean),f(b$SD_sample),f(b$Median),
+              paste0(f(b$Minimum),"-",f(b$Maximum)),int(b$At_least_5_n),f(b$At_least_5_pct)),
         c(205,80,82,82,71,72,80,80),18,10,1)
-    note(594,"Each item contributes 1 to 4 points, with higher values indicating stronger agreement. Total scores can range from 6 to 24.")
+    note(594,"In this sensitivity analysis, each score is the mean of six completed ratings (1 to 4). Higher scores reflect stronger agreement.")
 
     page("TABLE 4C","Item denominators by region, age and gender",
          "Each cell gives the number agreeing divided by the number of valid responses, with the percentage underneath.")
-    stacked <- function(key,attr,exclude=NULL) {
+    stacked <- function(key,attr) {
       a <- D(paste0("prevalence_",key))
-      a <- a[!a[[attr]] %in% exclude,]
       q <- a[a$Item==items[1],]
+      stopifnot(!anyDuplicated(q[[attr]]),sum(q$Eligible_n)==n)
+      if(key=="age") stopifnot(setequal(q[[attr]],bands))
       mat <- sapply(items,function(z) {
         y <- a[a$Item==z,]
-        stopifnot(identical(q[[attr]],y[[attr]]))
+        stopifnot(identical(q[[attr]],y[[attr]]), all(y$Eligible_n==q$Eligible_n),
+                  sum(y$Valid_n)==ov$Valid_n[ov$Item==z])
         paste0(ratio(y$Agree_n,y$Valid_n),"\n",f(y$Agree_pct,1),"%")
       })
-      cbind(q[[attr]],int(q$Eligible_n),mat)
+      cbind(region_label(q[[attr]]),int(q$Eligible_n),mat)
     }
-    reg <- stacked("region","Region")
-    ag <- stacked("age","AgeGroup","85+")
-    ge <- stacked("gender","Gender")
-    tab(96,c("Region","Eligible",items),reg,c(172,61,rep(96,6)),26.8,9.4)
-    tab(375,c("Age, years","Eligible",items),ag,c(172,61,rep(96,6)),26.8,9.4)
-    tab(520,c("Gender","Eligible",items),ge,c(172,61,rep(96,6)),26.8,9.4)
-    note(607,"One participant aged 85 remains in the full analysis. The age-specific percentages for that single respondent are withheld.")
-    
+    blocks <- list(Region=stacked("region","Region"),"Age, years"=stacked("age","AgeGroup"),
+                   Gender=stacked("gender","Gender"))
+    top <- 96
+    gap <- 12
+    height <- (590-top-gap*(length(blocks)-1))/sum(vapply(blocks,nrow,integer(1))+1)
+    for (key in names(blocks)) {
+      block <- blocks[[key]]
+      tab(top,c(key,"Eligible",items),block,c(172,61,rep(96,6)),height,9.4)
+      top <- top+(1+nrow(block))*height+gap
+    }
+    note(607,"Each item excludes its own don't know responses. Region, age and gender totals each cover the same eligible participants.")
+
     page("TABLES 5 AND 6","Response distributions and paired answers",
          "Each item has four substantive response categories. Percentages exclude respondents who selected don't know for the relevant item.")
     subhead(106,"Table 5    Distribution within each item, n (%)")
@@ -176,7 +201,12 @@ local({
         cbind(gsub("_"," / ",a$Pair),int(a$Valid),f(a$Polychoric,3),ci(a$Lower_95,a$Upper_95),
               f(a$Tetrachoric,3),f(a$Pearson,3),f(a$Spearman,3),p(a$Holm)),
         c(98,88,92,130,97,76,88,72),21,10,which(a$Pair=="R9_R12"))
-    note(459,"Percentile intervals use 999 bootstrap samples of 50 countries. Approximate two-sided tests use the bootstrap standard error and 49 degrees of freedom.")
+    boot <- Ftab("country_bootstrap_pairs")
+    draws <- unique(boot$Draws)
+    countries <- unique(boot$Countries)
+    stopifnot(length(draws)==1L,length(countries)==1L)
+    note(459,sprintf("Percentile intervals use %s bootstrap samples of %d countries. Two-sided tests use the bootstrap standard error and %d degrees of freedom.",
+                     int(draws),countries,countries-1L))
     note(476,"Holm adjustment covers 15 item pairs. The highlighted row compares feeling less alone with feeling understood.")
     subhead(504,"R9 and R12 across countries")
     r <- Ftab("R9_R12_pooled_and_REML")

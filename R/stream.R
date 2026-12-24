@@ -69,7 +69,7 @@ ithra_numbers <- function(bytes,from,to) {
   stopifnot(length(out)==length(from))
   out
 }
-ithra_cases <- function(path,chunk=2097152L) {
+ithra_cases <- function(path,chunk=2097152L,book=NULL) {
   if (!grepl('<sheet name="Data"',ithra_part(path,"workbook.xml"),fixed=TRUE))
     stop("Missing Data worksheet")
   ss <- ithra_strings(path)
@@ -100,7 +100,7 @@ ithra_cases <- function(path,chunk=2097152L) {
       names_xml <- ithra_captures(header,'<c r="[A-Z]+1"[^>]* t="s"><v>[0-9]+</v>')
       h <- ss[1L+as.integer(sub('^.*<v>([0-9]+)</v>$','\\1',names_xml,perl=TRUE))]
       stopifnot(length(h)==566L,h[1]=="UniqueID",!anyNA(h),!anyDuplicated(h))
-      pick <- select_fields(h)
+      pick <- select_fields(h,book)
       # Map 1-based Excel column numbers to the requested order.
       keep <- match(h,pick,nomatch=0L)
       result <- matrix(NA_real_,nr,length(pick),dimnames=list(NULL,pick))
@@ -157,6 +157,6 @@ input_books_stream <- function() {
   key_path <- locate("ITHRA_KEY","Code[ _]?Book|^answer.xlsx$")
   message("Reading original XLSX workbooks with base R")
   key <- ithra_key(key_path)
-  r <- ithra_cases(data_path)
+  r <- ithra_cases(data_path,book=parse_book(key))
   list(r=r,key=key)
 }

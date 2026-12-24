@@ -3,9 +3,14 @@ source("R/common.R")
 path <- outpath("M4H/sensitivity.csv")
 if (!file.exists(path)) stop("Run R/08a_sensitivity.R first.")
 s <- csv_in(path)
+metrics <- c(items,"Score")
+stopifnot(!anyDuplicated(s$measure), all(metrics %in% s$measure))
+s <- s[match(metrics,s$measure),,drop=FALSE]
 if (!all(is.finite(s$polr_pooled)) || !all(is.finite(s$pmm_pooled)))
   stop("Both imputation results are required. Run 03b_ordinal.R and 03b_pmm.R, then repeat 08a_sensitivity.R.")
-stopifnot(identical(s$measure,c(items,"Total")), all(s$eligible_n==33102),
+stopifnot(all(s$eligible_n==32787), all(s$complete_n==30075),
+          s$observed_n[s$measure=="Score"]==32787,
+          sum(s$observed_n[s$measure %in% items])==193488,
           all(s$polr_pooled>=s$lowest_possible-1e-6 & s$polr_pooled<=s$highest_possible+1e-6),
           all(s$pmm_pooled>=s$lowest_possible-1e-6 & s$pmm_pooled<=s$highest_possible+1e-6))
 plot_change <- function() {
@@ -17,7 +22,7 @@ plot_change <- function() {
   plot.new(); plot.window(c(0,100),c(0,100))
   txt <- function(x,y,msg,sz=.98,ft=1,col=ink,adj=0) text(x,y,msg,adj=c(adj,.5),cex=sz,font=ft,col=col)
   txt(4,95,"How much does imputation change the estimates?",1.78,2)
-  txt(4,89,"Each method pools 20 completed datasets. Change equals the pooled estimate minus the observed estimate.",1.02,1,gray)
+  txt(4,89,"Each method pools 20 completed datasets. Change is the pooled estimate minus the observed estimate, without survey weights.",1.02,1,gray)
   panel <- function(ix, y, hdr, label, axis_title) {
     rect(3,hdr-2.8,97,hdr+2.8,col="#E5EFF3",border=NA)
     txt(4,hdr,label,.96,2)
@@ -44,12 +49,12 @@ plot_change <- function() {
     points(sx(b),y-.92,col=accent,pch=17,cex=1.16)
   }
   panel(1:6,seq(77,42,-7),83,"Items (%)","Change in percentage points")
-  panel(7,24,30,"Total (6-24)","Change in mean score points")
+  panel(7,24,30,"Score (1-4)","Change in mean score points")
   points(4.6,11,pch=16,col=teal,cex=1.22)
   txt(6,11,"Ordinal logistic regression",.97,1,teal)
   points(37,11,pch=17,col=accent,cex=1.16)
   txt(38.4,11,"Predictive mean matching (PMM)",.97,1,accent)
   txt(96,11,"Dashed line marks no change.",.93,1,gray,1)
-  txt(4,6,"Observed item estimates use available responses. The observed total uses 30,075 complete cases. Each completion includes 33,102 people.",.89,1,gray)
+  txt(4,6,"Each item uses its valid answers. Observed scores average four to six ratings per person. Both methods retain all 32,787 eligible users.",.89,1,gray)
 }
 plot_change()

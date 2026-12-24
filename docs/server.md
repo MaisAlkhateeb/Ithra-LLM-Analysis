@@ -2,7 +2,7 @@
 
 ## 1. Prepare the folder
 
-Use an approved private directory on the university server. Restrict read access to the authorised team. Extract the private ZIP there. It contains respondent identifiers and confidential survey answers. The GitHub copy contains source files and mappings only. For a code-only setup, create `input/` and copy the original two workbooks there. Leave one version of each. Use a UTF-8 locale.
+Use a new private project directory. The source archive contains no survey answers. Place a single original case workbook and code book in `input/` or set the environment variables below. Use a UTF-8 locale. Preserve older runs in a separate folder.
 
 The default reader expects the original sparse numeric layout and the 2026 Answer Key. To give explicit paths set `ITHRA_DATA` and `ITHRA_KEY`. If the workbook has been saved again, try `export ITHRA_READER=readxl` with the optional import package. The original case sheet must be named Data. The answer key sheet must be named Answer Key.
 
@@ -29,12 +29,13 @@ The package groups install zip, qpdf, readxl, mice, lavaan, semTools and lme4. N
 
 ## 3. Launch only the work you need
 
-For automatic source publication, sign in through GitHub CLI once on your trusted login machine. The supplied publisher requires the account MaisAlkhateeb. It will create a new private repository if absent. A failed upload does not stop local computations.
+For both prevalence models only, run the following. The paired sequence uses base R plus zip for Excel. It does not run the slow imputation or Bayesian stages.
 
 ```bash
-gh auth login --hostname github.com --web --git-protocol https
-bash server/start.sh prepare observed
+bash server/start.sh --no-publish paired
 ```
+
+For the separate full observed workflow, use `bash server/start.sh --no-publish prepare observed`. See [publication instructions](publishing.md) for the source-only GitHub workflow.
 
 The default launcher selects Slurm if sbatch is available. Override it with `--local` for an authorised interactive compute session or `--slurm` for a scheduler. Use one invocation for dependent stages, or wait for the previous run to finish before the next invocation. Only one process should write each stage's files. The script accepts `ITHRA_PARTITION`, `ITHRA_ACCOUNT` and `ITHRA_MODULE` for optional local Slurm settings. Check your site's account, memory and time limits. The supplied template requests one CPU, 16 GB and 24 hours per job. Adjust for your cluster. These are initial requests, not measured requirements.
 
@@ -53,12 +54,13 @@ To run one stage on a server without Slurm, use `Rscript --vanilla run.R M4D`. A
 
 ## 4. Independent analyses
 
-Submit each line only for the analysis you want. Avoid re-running an active job. These jobs require the cache built by the preparation step. Only the last line below requires the 2026 survey weight variable in the model comparison.
+Submit each line only for the analysis you want. Avoid re-running an active job. These jobs require the cache built by the preparation step. Both models use the weights saved in M4A.
 
 ```bash
 bash server/start.sh --no-publish MI-ordinal
 bash server/start.sh --no-publish MI-pmm
 bash server/start.sh --no-publish CFA
+bash server/start.sh --no-publish adjusted
 bash server/start.sh --no-publish mixed
 bash server/start.sh --no-publish bayes posterior
 bash server/start.sh --no-publish weights
@@ -68,6 +70,6 @@ Wait for both imputations, review traces and fallback logs, then run `bash serve
 
 ## 5. Preserve a reproducible run
 
-The private project includes an output snapshot. A fresh run will replace corresponding files. Keep a separate copy of that snapshot or rename its output folder before a clean run. For a different source release use a separate project directory. Never combine stale imputation or model files from one sample with results from another. The report includes available optional sections. The supplied posterior files let you rerun diagnostics directly after preparation.
+Keep `_cache/`, `input/`, logs and all of `output/` private. Successful stages record R session details under `output/run_info/`. This revision stores intermediate data in `_cache/fy27/`. Use a fresh project directory when moving from the 33,102-person analysis so optional figures, models or imputations from a previous analysis stay separate.
 
-Check the output of `check`. The intended checkpoints are 40,002 distinct IDs, 33,199 prior AI users, 33,102 eligible after the age and response rules, 30,075 complete, 3,027 partial and 194,269 valid item ratings. These checks detect an unexpected source. They do not select people by row order or force sample sizes.
+Expect 40,002 distinct IDs, 33,199 prior AI users at all ages, 33,193 aged 18–84 and 32,787 with four or more valid ratings. These include 30,075 complete and 2,712 partial cases. Verify 193,488 observed ratings and 3,234 DK responses. The study-specific checks detect a different input export.

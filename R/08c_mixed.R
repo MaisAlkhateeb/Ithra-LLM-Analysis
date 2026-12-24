@@ -11,7 +11,7 @@ d$Country <- factor(d$Country)
 fit_one <- function(key) {
   keep <- !is.na(d[[key]])
   a <- d[keep,]
-  total <- key == "Total"
+  total <- key == "Score"
   a$outcome <- if (total) a[[key]] else as.integer(a[[key]]>=3L)
   f <- outcome ~ g + splines::ns(Age, df=3) + (1 | Country)
   fit <- if (total) lme4::lmer(f,data=a) else lme4::glmer(f,data=a,family=binomial())
@@ -24,4 +24,4 @@ fit_one <- function(key) {
              estimate=fun(b), low=fun(b-qnorm(.975)*se), high=fun(b+qnorm(.975)*se),
              singular=lme4::isSingular(fit), convergence=if (length(msg)) paste(msg, collapse=" | ") else "No warnings recorded")
 }
-write_out(do.call(rbind,lapply(c(paste0("R",7:12),"Total"),fit_one)), "M4H/gender_country_random.csv")
+write_out(do.call(rbind,lapply(c(paste0("R",7:12),"Score"),fit_one)), "M4H/gender_country_random.csv")

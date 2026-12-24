@@ -3,12 +3,12 @@ source("R/common.R")
 src <- outpath("M4G/gender_adjusted.csv")
 if (!file.exists(src)) stop("Run R/07a_gender.R first.")
 a <- csv_in(src)
-stopifnot(identical(a$outcome, c(items, "Total")), all(a$countries==50L),
+stopifnot(identical(a$outcome, c(items, "Score")), all(a$countries==50L),
           all(a$low <= a$estimate & a$estimate <= a$high), all(a$low[1:6]>0),
           length(unique(a$reference))==1, length(unique(a$comparison))==1)
 labels <- c("Share intimate details", "Humanlike interaction", "Feel less alone",
             "Improved offline interactions", "Less need for human contact",
-            "Feel understood", "Total score (6-24)")
+            "Feel understood", "Mean score (1-4)")
 ink <- "#193B52"; teal <- "#006E71"; gray <- "#506775"; line <- "#CBD9DF"
 forest <- function() {
   pdf(outpath("M4G/gender_forest.pdf"), width=11, height=7.5, useDingbats=FALSE,
@@ -34,7 +34,7 @@ forest <- function() {
     rect(3,y-3.2,97,y+3.2,col=bg,border=NA)
     segments(sx(axis),min(y)-3.2,sx(axis),max(y)+3.2,col=line,lwd=.8)
     segments(sx(ref),min(y)-3.2,sx(ref),max(y)+3.2,col=gray,lty=2,lwd=1.2)
-    txt(sx(axis),min(y)-5.4,sprintf("%.1f",axis),.85,1,gray,.5)
+    txt(sx(axis),min(y)-5.4,sprintf(if(length(ix)==1) "%.2f" else "%.1f",axis),.85,1,gray,.5)
     for (k in seq_along(ix)) {
       j <- ix[k]; yy <- y[k]
       sig <- a$holm_p_seven[j]<.05
@@ -53,9 +53,9 @@ forest <- function() {
     }
   }
   panel(1:6,seq(77,42,by=-7),83,"A    Item agreement",c(.8,.9,1,1.1,1.2,1.3,1.4),1,TRUE)
-  panel(7,24,30,"B    Six-item total",seq(-.1,.4,.1),0)
+  panel(7,24,30,"B    Mean of available ratings",seq(-.10,.10,.05),0)
   segments(4,14,96,14,col=line)
   txt(4,10,"Dashed lines indicate equal odds (1) or equal means (0). A diamond marks Holm-adjusted p < 0.05 across seven comparisons.",.94,1,gray)
-  txt(4,6,"Intervals use country-clustered standard errors. Item models use available ratings. The total requires all six ratings.",.94,1,gray)
+  txt(4,6,"Intervals use country-clustered standard errors. Item models use available ratings. The mean uses four to six ratings.",.94,1,gray)
 }
 forest()
