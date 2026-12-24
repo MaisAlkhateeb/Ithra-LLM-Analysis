@@ -1,31 +1,60 @@
-# Ithra 2026 • Relational AI use
+# Ithra 2026 | Relational AI use
 
-Run the six adapted R7–R12 items from the original case workbook and answer key. The primary analysis uses unweighted, observed answers. Interpret each percentage as agreement with one statement among prior AI users with a valid answer to that statement. The items refer to AI tools generally.
+This project estimates agreement with six adapted statements about AI tools (R7–R12). The two models answer different questions. Each produces estimates with and without the original survey weights on the same respondents.
 
-## Start in RStudio
+| Analysis | Outcome | Denominator |
+|---|---|---|
+| Model 1, individual items | Agreement and strong agreement separately for each item, without a cross-item cutoff | Everyone in the main cohort who rated that item |
+| Model 1, continuous score | Participant mean of four to six available ratings, on a 1–4 scale | Main cohort |
+| Model 2, four of six | At least four agreements, or at least four strong agreements for the stricter definition | Main cohort, including partial responders |
 
-Open `Ithra.Rproj`. The restricted project already contains the two original workbooks in `input/` and prepared results in `output/`. The code-only copy requires the original Case Level Data and Code Book XLSX files in `input/`. Keep the workbooks in their original layout. Names ending in copy numbers are accepted.
+## Quick run on a university server
 
-```r
-source("start.R")
-```
-
-This prepares the data and checks them. It ends before imputation or regression. To run the prevalence stage in the console after preparation, use the following two lines.
-
-```r
-options(ithra.stage = "M4D")
-source("run.R")
-```
-
-## Start on a university server
-
-Run from the extracted project folder. Read [the server instructions](docs/server.md) for module loading, Slurm and independent jobs. The login launcher attempts a **private code-only upload** to `MaisAlkhateeb/Ithra-LLM-Analysis` when the matching account is signed in with GitHub CLI. See [publication instructions](docs/publishing.md). Add `--no-publish` immediately after the script name to run offline. R scripts themselves never publish.
+Use a fresh folder for this version. Keep the two original Excel workbooks on approved private storage. Place one case workbook and one code book in `input/` or set `ITHRA_DATA` and `ITHRA_KEY` to their absolute paths. Run the following from the project root with R loaded. This uses the CPU. A system zip command or the R package zip is needed only for the workbook.
 
 ```bash
-bash server/start.sh prepare observed
+bash server/start.sh --no-publish paired
 ```
 
-This runs the preparation and observed analyses, one stage per job. On Slurm it connects each job to successful completion of the last one. On a regular R server it runs them in sequence. To stop after the extracts and missingness review, use `bash server/start.sh prepare` alone.
+This runs M4A, M4B, models, verify and workbook in order. The launcher submits dependent Slurm jobs when available. Otherwise it runs locally. For direct execution on an allocated CPU node use the following.
+
+```bash
+Rscript --vanilla run.R M4A
+Rscript --vanilla run.R M4B
+Rscript --vanilla run.R models
+Rscript --vanilla run.R verify
+Rscript --vanilla run.R workbook
+```
+
+Open `output/M4D/Ithra_Two_Models.xlsx` or `output/M4D/paired_models.pdf` first. The PDF `paired_heatmap.pdf` shows all 50 countries. Full precision is preserved in CSV files. No imputation or regression runs in this quick path.
+
+## How to read the results
+
+1. The original extract has 40,002 distinct respondents. Ages 18–84 leave 39,965. A positive AI-use screen leaves 33,193. Of those, 92 gave six DK answers and 314 gave only one to three ratings. The matched cohort includes 32,787 people with four or more substantive ratings, of whom 30,075 answered all six. The four-response eligibility rule is separate from the four-endorsement outcome.
+2. Original codes 1 and 2 count as agreement. Only 1 counts as strong agreement. Both indicators overlap. Recode each valid original code once as 5 minus the code to orient scores toward higher agreement. Neither R11 nor R12 receives another reversal. The score is an available-item mean. Raw code 5 means “Don’t know” (DK). Blanks outside the module agree with survey routing.
+3. Model 1 excludes DK from each item denominator and the continuous mean. Model 2 gives a DK no endorsement while keeping eligible partial respondents in the denominator. Four endorsements out of four valid ratings suffice. A person with three endorsements and one disagreement does not meet the rule. The rule describes response patterns and has no established diagnostic interpretation.
+4. Within each country, compute 100 times the number endorsing divided by the relevant denominator. The weighted version replaces both counts with sums of `allwt` for exactly the same rows. The difference is weighted minus unweighted in percentage points. Each country with a defined estimate contributes equally to the regional and global averages. Counts indicate sample support. Dividing pooled counts estimates a different quantity. Small cells and differences in coverage deserve caution.
+5. The seven regions in `config/regions.csv` follow the [World Bank country groupings](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups) for FY2027. The middle eastern region includes Pakistan. Afghanistan is absent from this survey. Exact ages form six groups from 18–24 through 65–84. Residence region is a separate field.
+
+The item and four-of-six comparisons implement the prevalence definitions proposed by Ala Yankouskaya. Results describe this survey. Survey weighting and the observed agreement threshold alone cannot establish representativeness, comparability across languages or a diagnosis.
+
+## Additional analyses
+
+- `paired_items.csv` gives Model 1 by country, region and overall. `paired_items_all_users.csv` removes the minimum-answer requirement. It includes any available answers from the 314 respondents with one to three ratings. All-DK users contribute no valid answers. `paired_scores.csv` contains continuous means in score units.
+- `paired_country.csv`, `paired_region.csv` and `paired_overall.csv` give Model 2. Both models include separate age, gender and joint breakdowns. `paired_definitions.csv` compares six descriptive definitions. The original pooled plots and complete-case five-item tables remain secondary comparisons.
+- M4C audits DK patterns and replays observed missingness patterns on complete responses. It counts explicit DK codes in individual source questions, with separate checks for questions answered by all screened users. The question list can differ from a consolidated workbook. The imputation predictors include the other items, age, gender, education, country, children, AI familiarity, chat frequency, AI attitudes, loneliness, mood, social connection and DK use elsewhere.
+- Ordinal MICE and predictive mean matching run independently. Each uses 20 imputations with at least 20 iterations. Only the one or two DK cells per eligible partial respondent are imputed. Original eligibility stays fixed. Inspect diagnostic traces and events. Imputation assumes conditional missingness at random. DK may represent genuine uncertainty. M4H compares observed estimates with available runs. Equal-country paired results are averages of point estimates across completions. The separate Rubin-pooled respondent estimates use country-clustered variance.
+- `adjusted` fits parallel models for gender differences. Logistic fits cover both agreement definitions at item and four-of-six level. A linear fit estimates the difference in the mean rating. The age spline, country indicators and country-clustered standard errors are held fixed. Holm adjustments cover 15 comparisons per weighting approach. These conditional associations have a different interpretation from equal-country prevalence. M4E and M4F retain their original unweighted psychometric and correlation analyses.
+
+## Full analysis
+
+Run the two original survey workbooks from RStudio by opening `Ithra.Rproj` and sourcing `start.R` for the extracts and missingness review. Use the [server instructions](docs/server.md) for package installation, Slurm and optional jobs.
+
+```bash
+bash server/start.sh --no-publish prepare observed
+```
+
+The observed sequence also produces the paired results. Imputation, adjusted comparisons, CFA, mixed models and Bayesian sampling have separate commands. Keep server output from older cohorts in a separate directory.
 
 ## Stage index
 
@@ -38,13 +67,17 @@ Use `Rscript --vanilla run.R M4A` with the stage name of your choice. Each scrip
 | Excel | Two eight-sheet workbooks | Full survey and eligible respondents |
 | M4C | Missingness before imputation | Blank and DK counts, response patterns and thresholds by country |
 | check | Validate IDs, eligibility, items, scores and extract structure | Run after the four steps above |
-| M4D | Agreement by country, region, age and gender, Table 1, item and total denominators, figures A and B | Private reference tables add the earlier studies |
+| models | Two definitions, each with and without survey weights | Run after M4B |
+| verify | Reconstruct both models from raw codes and test boundary cases | After models or M4D |
+| workbook | Eight sheets of paired aggregate estimates | After models or M4D |
+| adjusted | Paired age- and country-adjusted regressions | After M4B |
+| M4D | Agreement by country, region, age and gender, Table 1, item and participant denominators, figures A and B | Private reference tables add the earlier studies |
 | comparison | Editable Excel study comparison | After M4D with three private reference tables |
 | M4E | Cronbach alpha, ordinal omega, item diagnostics, parallel analysis and factor loadings | Complete respondents |
 | M4F | Pairwise associations, item contrasts, R9 vs R12, country synthesis and circular plot | Pair-specific valid responses |
 | bootstrap | Resample countries and preserve all pairs in each sample | Separate from the point estimates |
 | figures | Reliability and association plots | After M4E, M4F and bootstrap |
-| M4G | Gender differences by item and total, with age and country adjustment | Separate logistic and linear regressions |
+| M4G | Gender differences by item and mean score, with age and country adjustment | Separate logistic and linear regressions |
 | M4H | Sensitivity, bounds and limitations | Repeat after each imputation |
 | tables | Render manuscript tables | After M4D, M4E, M4F, bootstrap, figures and M4G |
 | report | Combine the tables and plots | After tables and M4H |
@@ -58,7 +91,7 @@ Run these explicitly. They are independent of the primary calculations.
 | MI-ordinal | Ordinal chained equations for partial DK responses only |
 | MI-pmm | Predictive mean matching in chained equations on the same people |
 | mi-plot | Comparison after both MI jobs and a fresh M4H |
-| weights | Compare item estimates against the original provider weights under identical rules |
+| weights | Both paired models and a separate audit of provider weights |
 | CFA | Ordinal factor analysis by country and tests of measurement invariance |
 | mixed | Separate mixed regressions for gender contrasts |
 | bayes | Four-chain country-intercept model of observed item counts |
@@ -66,14 +99,8 @@ Run these explicitly. They are independent of the primary calculations.
 
 Re-run `tables` and `report` after `posterior`. Re-run `report` after `mi-plot`. Inspect the diagnostics before interpreting any model.
 
-## Analysis rules
-
-- Screen Yes, age 18 through 85 inclusive, and one or more substantive ratings define eligibility. Consistency flags do not remove respondents.
-- All six responses use 1 for strong agreement through 4 for strong disagreement. Convert 1–4 to 5 minus the original code once. Keep original codes in the extracts. Treat code 5 as DK separately from blanks. Never reverse R11 or R12 a second time.
-- Count agreement from original codes 1 and 2. Divide by all valid codes 1–4 within each group and item. Use six valid ratings for the observed total, ranging from 6 to 24. Keep original units throughout.
-- The analysis region is a study grouping of countries defined in `config/regions.csv`. The respondent's residence region is a different variable. Age bands use exact ages. The oldest band contains age 85 only.
-- No scale totals, survey weights or imputed responses enter the two survey workbooks or the three extract CSVs. The original online friend ratio is retained. The numeric CSV expands the provider's 100 online-language flags. The other files use a single list of coded selections.
-
 ## Data access
 
 Keep the original workbooks, article transcriptions, `_cache/`, `output/` and logs on authorised storage. Do not upload the private ZIP to GitHub. Never enter credentials in an R file. The study-specific checks stop on a different export or unexpected counts. For a new survey release, review the mappings, routing and eligibility before adapting the checks.
+
+Review [publication instructions](docs/publishing.md) before sharing code. GitHub contains only the source and mapping files. The original survey, analyses and article transcriptions remain private.
