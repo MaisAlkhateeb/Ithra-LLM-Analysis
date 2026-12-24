@@ -1,4 +1,4 @@
-source("R/07e_hierarchical.R")
+source("R/08h_prediction.R")
 hh_compile()
 # Source the model first. This check uses only synthetic responses and base R.
 local({
@@ -11,6 +11,15 @@ local({
   for (i in seq_len(n)) x[i, masks[[(i+1L) %/% 2L]]] <- NA_integer_
   d[items] <- x
   d <- rbind(d, transform(d[2:3, ], ID=n+1:2))  # repeated response patterns
+
+  stopifnot(identical(as.matrix(strong_items(d)[items])>=3,as.matrix(d[items])==4))
+  pat <- as.matrix(expand.grid(rep(list(0:1),6)))
+  masks_test <- outer(4:6,1:6,">=")
+  pr <- matrix(1/64,1,64)
+  stopifnot(all(event_probability(pr,pat,rep(1L,3),masks_test)==c(1/16,6/32,22/64)))
+  pr[] <- 0
+  pr[1,c(1,64)] <- .5
+  stopifnot(all(event_probability(pr,pat,rep(1L,3),masks_test)==.5))
 
   # Direct integration for each person, with no pattern grouping or quadrature grid.
   reference <- function(th, data=d) {

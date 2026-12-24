@@ -22,7 +22,12 @@ local({
     adjusted = "07d_paired_adjusted",
     M4G = c("07a_gender","07c_gender_figure"),
     bayes = "07b_bayesian",
-    "bayes-check" = "../tests/hierarchical",
+    "bayes-check" = c("../tests/hierarchical","../tests/threshold"),
+    "bayes-1a" = c("07f_bayes_fit","08f_hierarchical_checks","08g_hierarchical_holdout"),
+    "bayes-1b" = "07h_strong",
+    "bayes-2a" = "07i_threshold",
+    "bayes-2b" = "07i_threshold",
+    "bayes-compare" = "08h_prediction",
     "bayes-full" = "07f_bayes_fit",
     "posterior-full" = "08f_hierarchical_checks",
     "bayes-holdout" = "08g_hierarchical_holdout",
@@ -52,6 +57,12 @@ local({
       message("Running ",stage,"  ",path)
       source(path, local=.GlobalEnv, encoding="UTF-8")
     }
+    if (stage=="bayes-1b") {
+      strong_fit()
+      strong_fit(holdout=TRUE)
+    }
+    if (stage %in% c("bayes-2a","bayes-2b")) threshold_run(toupper(sub("bayes-","",stage,fixed=TRUE)))
+    if (stage=="bayes-compare") compare_four()
     log <- c(paste("Completed", stage),paste("Started", format(t0,tz="UTC",usetz=TRUE)),
              paste("Finished",format(Sys.time(),tz="UTC",usetz=TRUE)),capture.output(sessionInfo()))
     writeLines(log, file.path("output/run_info",paste0(stage,".txt")))

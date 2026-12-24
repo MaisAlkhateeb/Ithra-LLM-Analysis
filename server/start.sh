@@ -19,9 +19,10 @@ jobs=()
 for s in "$@"; do
   case "$s" in
     prepare) jobs+=(M4A M4B Excel M4C check) ;;
+    bayes-four) jobs+=(bayes-check bayes-1a bayes-1b bayes-2a bayes-2b bayes-compare) ;;
     paired) jobs+=(M4A M4B models verify workbook) ;;
     observed) jobs+=(M4D verify workbook M4E M4F bootstrap figures M4G M4H tables report) ;;
-    workbook|models|verify|adjusted|M4A|M4B|Excel|M4C|MI-ordinal|MI-pmm|M4D|comparison|weights|M4E|CFA|M4F|bootstrap|figures|M4G|bayes|bayes-check|bayes-full|posterior-full|bayes-holdout|M4H|posterior|mixed|mi-plot|tables|report|check) jobs+=("$s") ;;
+    workbook|models|verify|adjusted|M4A|M4B|Excel|M4C|MI-ordinal|MI-pmm|M4D|comparison|weights|M4E|CFA|M4F|bootstrap|figures|M4G|bayes|bayes-check|bayes-full|posterior-full|bayes-holdout|bayes-1a|bayes-1b|bayes-2a|bayes-2b|bayes-compare|M4H|posterior|mixed|mi-plot|tables|report|check) jobs+=("$s") ;;
     *) echo "Unknown stage $s. See README.md" >&2; exit 2 ;;
   esac
 done
@@ -51,7 +52,13 @@ else
   if [[ -n ${ITHRA_ACCOUNT:-} ]]; then extra+=("--account=$ITHRA_ACCOUNT"); fi
   if [[ -n ${ITHRA_PARTITION:-} ]]; then extra+=("--partition=$ITHRA_PARTITION"); fi
   for s in "${jobs[@]}"; do
-    id=$(sbatch --parsable --job-name="Ithra-$s" "${extra[@]}" "${dep[@]}" server/stage.slurm "$s")
+    allocation=()
+    case "$s" in
+      bayes-1a|bayes-1b|bayes-2a|bayes-2b|bayes-full|bayes-holdout)
+        [[ ${ITHRA_CHAINS:-1} =~ ^[1-4]$ ]] || { echo "ITHRA_CHAINS must be 1 to 4." >&2; exit 2; }
+        allocation+=("--cpus-per-task=${ITHRA_CHAINS:-1}") ;;
+    esac
+    id=$(sbatch --parsable "${allocation[@]}" --job-name="Ithra-$s" "${extra[@]}" "${dep[@]}" server/stage.slurm "$s")
     id=${id%%;*}
     [[ $id =~ ^[0-9]+$ ]] || { echo "Check the submission in squeue." >&2; exit 1; }
     echo "$s submitted as $id"

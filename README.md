@@ -8,6 +8,54 @@ This project estimates agreement with six adapted statements about AI tools (R7�
 | Model 1, continuous score | Participant mean of four to six available ratings, on a 1–4 scale | Main cohort |
 | Model 2, four of six | At least four agreements, or at least four strong agreements for the stricter definition | Main cohort, including partial responders |
 
+## Four Bayesian outcomes on the same participants
+
+All four analyses use 32,787 AI users aged 18–84 who rated at least four items. In Model 1, the minimum number of ratings determines eligibility only. Model 2 also requires four endorsements for a positive outcome.
+
+| ID | Server stage | Binary event | Random effects in the revised model |
+|---|---|---|---|
+| M4G-1A | `bayes-1a` | Agree somewhat or strongly on a given item | Country, country by item, participant |
+| M4G-1B | `bayes-1b` | Agree strongly on a given item | Country, country by item, participant |
+| M4G-2A | `bayes-2a` | Agree somewhat or strongly on at least four of six items | Country |
+| M4G-2B | `bayes-2b` | Agree strongly on at least four of six items | Country |
+
+The Bayesian models use unweighted observed data. The item models omit DK ratings. The classification models count only affirmative responses toward the threshold and retain eligible people who chose DK once or twice. Each participant contributes one binary outcome per classification, so each model needs only a country random intercept. To account for the different opportunities to reach four, the revised classification models add indicators for four and five valid ratings with six as reference. This conditions prediction on response availability. The country-only comparator omits both indicators. Both use a normal intercept prior with SD 2.5 and a half-normal country SD prior with scale 1. The indicator coefficients have independent normal priors with SD 1.5. All normal priors are centred at zero.
+
+The separate `models` and `adjusted` stages retain weighted and unweighted item estimates, the continuous 1–4 mean, both classifications and the corresponding gender regressions. The `verify` stage checks equal averages across 50 countries to two decimal places, including 46.81% unweighted and 46.97% weighted for agreement, and 11.35% and 11.39% for strong agreement. The four Bayesian outcomes are binary. The continuous mean remains a separate analysis.
+
+### Run all four
+
+Use the private input setup below. Install R packages once on a permitted node. The server needs a C++ compiler and make. Each fit runs four chains. With one CPU, set `ITHRA_CHAINS=1` to run them sequentially. With four allocated CPUs, use the commands below. The launcher requests the configured CPUs for the sampling stages on Slurm.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export ITHRA_CHAINS=4
+Rscript --vanilla install.R import bayes
+bash server/start.sh --no-publish M4A M4B models verify adjusted bayes-four
+```
+
+For an existing current project with M4A and M4B complete, run the following in an allocated Linux CPU shell. Stop if any stage fails. For Slurm use the single command above to preserve dependencies. The `bayes-four` shortcut expands to the six stages below.
+
+```bash
+bash server/start.sh --local --no-publish bayes-check
+bash server/start.sh --local --no-publish bayes-1a
+bash server/start.sh --local --no-publish bayes-1b
+bash server/start.sh --local --no-publish bayes-2a
+bash server/start.sh --local --no-publish bayes-2b
+bash server/start.sh --local --no-publish bayes-compare
+```
+
+The 1A stage runs the existing `bayes-full`, `posterior-full` and `bayes-holdout` stages. Compatible saved fits are reused. The 1B pilot holds the interaction SD at 0.25 only while constructing the initial point and scaling for the sampler. Sampling estimates this SD freely. Full and training fits use separate files. Each fit keeps 2,000 draws per chain after 2,000 warmup iterations. Inspect `output/M4G/hierarchical/` for 1A and the sibling folders `1B/`, `2A/` and `2B/` for the other outcomes.
+
+### How to compare predictions
+
+All six comparison tables are in `output/M4G/comparison/`. One within-country split keeps every participant's ratings together. Training uses 26,227 people. Evaluation uses 6,560 different people with 38,708 observed ratings. Performance here describes new respondents in the same 50 countries, conditional on which items they answered. The evaluation pools held-out observations, while descriptive prevalence gives equal weight to countries.
+
+- `overall.csv` and `by_country.csv` compare each revised model with its own baseline. Lower Brier scores and higher log scores favour a model. For 1A and 1B, Brier scores are per observed rating and log scores are per person's joint response pattern. For 2A and 2B, both are per person. Compare columns within an outcome.
+- `same_outcome.csv` compares predictions of exactly the same four-of-six events. It sums joint probabilities over the compatible outcomes of the six items from 1A or 1B, integrating over the participant effect. Compare those probabilities with direct estimates from 2A or 2B. The table includes results by country and number of ratings.
+- `paired_changes.csv` gives paired differences and 95% percentile intervals from 5,000 country resamples. These intervals condition on the split and fitted models. They omit refitting uncertainty.
+- `diagnostics.csv` covers full and training fits. `predictive_checks.csv` reports full-sample predictive checks. Inspect both country cells and endorsement counts. Good chain diagnostics alone cannot establish predictive fit or validate a clinical cutoff.
+
 ## Quick run on a university server
 
 Use a fresh folder for this version. Keep the two original Excel workbooks on approved private storage. Place one case workbook and one code book in `input/` or set `ITHRA_DATA` and `ITHRA_KEY` to their absolute paths. Run the following from the project root with R loaded. This uses the CPU. A system zip command or the R package zip is needed only for the workbook.
@@ -96,14 +144,14 @@ Run these explicitly. They are independent of the primary calculations.
 | mixed | Separate mixed regressions for gender contrasts |
 | bayes | Four-chain country-intercept model of observed item counts |
 | posterior | Chain diagnostics, replicated counts and model figures after bayes |
-| bayes-check | Synthetic integration and dependence tests |
+| bayes-check | Synthetic integration, dependency, scoring and threshold tests |
 | bayes-full | Country, country-by-item and participant effects |
 | posterior-full | Sampling diagnostics and two predictive checks for the hierarchical model |
 | bayes-holdout | Independent comparison on participants excluded from both training sets |
 
 Re-run `tables` and `report` after `posterior`. Re-run `report` after `mi-plot`. Inspect the diagnostics before interpreting any model.
 
-## Hierarchical Bayesian item model
+## M4G-1A in detail
 
 Use a CPU with a working R development toolchain, make and a C++ compiler. Run these commands from the project root in an allocated Linux shell. The first two preparation stages need the private workbooks. They can be skipped when the current FY2027 cache is already present. Leave ITHRA_CHAINS at 1 on a single CPU. Set it to 4 only when four cores are allocated.
 
@@ -118,7 +166,7 @@ bash server/start.sh --local --no-publish posterior-full
 bash server/start.sh --local --no-publish bayes-holdout
 ```
 
-The new fit uses unweighted, observed item agreement. Each person contributes four to six valid binary responses, with DK omitted item by item. Neither multiple imputation nor the four-endorsement classification enters this likelihood. The original `bayes` and `posterior` stages remain available. For a side-by-side comparison on the fitted sample, run those stages once before `posterior-full`. Reuse compatible baseline results where available. The holdout job fits both versions independently.
+The M4G-1A fit uses unweighted, observed item agreement. Each person contributes four to six valid binary responses, with DK omitted item by item. Neither multiple imputation nor the four-endorsement classification enters this likelihood. The original `bayes` and `posterior` stages remain available. For a side-by-side comparison on the fitted sample, run those stages once before `posterior-full`. Reuse compatible baseline results where available. The holdout job fits both versions independently.
 
 For respondent i in country c, the log odds of agreeing with item j equal `mu[j] + country[c] + interaction[c,j] + person[i]`. All six item intercepts have independent normal priors with mean zero and SD 2.5. The three random effects are independent zero-mean normals with separate SDs. Their half-normal prior scales are 1 for country, 1 for country by item and 2 for person. A numerical guard rejects person SDs above 8. The interaction lets item rankings vary by country. The shared person effect accounts for correlation among answers from the same respondent.
 
