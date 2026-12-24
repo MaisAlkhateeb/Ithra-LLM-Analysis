@@ -18,6 +18,11 @@ local({
   z[!ok] <- NA_real_
   stopifnot(max(abs(5-rowMeans(z[cohort,],na.rm=TRUE)-d$Score[cohort]))<1e-12)
   read <- function(s) csv_in(outpath(paste0("M4D/paired_",s,".csv")))
+  # Equal-country references, in percentage points. These are not pooled rates.
+  o <- read("overall")
+  cols <- c("Agree_unweighted_pct","Agree_weighted_pct","Strong_unweighted_pct","Strong_weighted_pct")
+  stopifnot(nrow(o)==1L,o$N==32787L,o$Agree_n==15869L,o$Strong_n==4093L,
+            max(abs(unlist(o[cols])-c(46.81,46.97,11.35,11.39)))<0.005)
   i <- read("items")
   alt <- read("items_all_users")
   t <- read("country")
