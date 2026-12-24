@@ -22,14 +22,14 @@ write_out(comp, "M4H/observed_bounds.csv")
 for (method in c("polr","pmm")) {
   var <- if (method=="polr") "ITHRA_MI_ITER_POLR" else "ITHRA_MI_ITER_PMM"
   iters <- as.integer(Sys.getenv(var, Sys.getenv("ITHRA_MI_ITER","20")))
-  src <- outpath(sprintf("M4C/%s_m20_iter%d/pooled.csv", method, iters))
+  src <- outpath(sprintf("M4C/fy27/%s_m20_iter%d/pooled.csv", method, iters))
   vals <- se <- diff <- rep(NA_real_, nrow(comp))
   status <- "Not run or pooling unavailable"
   if (file.exists(src)) {
     a <- read.csv(src, check.names=FALSE)
     stopifnot(identical(a$measure, obs$measure), all(a$method==method),
               max(abs(a$observed-obs$estimate)) < 1e-7, all(a$m == 20L),
-              all(a$completed_n==33102L), all(a$iterations==iters))
+              all(a$completed_n==32787L), all(a$iterations==iters))
     vals <- a$pooled
     se <- a$se
     diff <- vals - comp$observed
@@ -46,13 +46,48 @@ limits <- data.frame(
   topic=c("Eligibility", "Don’t know", "Bounds", "Change", "Country comparisons",
           "Gender", "Bayesian item model", "Interpretation"),
   limitation=c(
-    "Only prior users aged 18 to 85 with one or more substantive ratings are represented.",
+    "Only prior users aged 18 to 84 with at least four substantive ratings are represented.",
     "Imputations assume missing at random given predictors. Genuine uncertainty may violate this assumption.",
     "Assigning all DK ratings the minimum or maximum gives limits on completed means, not fitted results.",
-    "Item changes are percentage points. Total changes are score points against the complete-case mean.",
-    "Sample estimates are unweighted. Translation equivalence and invariance require separate evidence.",
+    "Item changes are percentage points. Score changes use the observed participant mean on a 1 to 4 scale.",
+    "Both prevalence estimates use the same cohort. Translation equivalence and invariance require separate evidence.",
     "Country adjustment and age curves address observed composition only. Estimates are associations.",
     "The primary model assumes conditional independence. Residual within-person dependence could narrow intervals.",
     "Agreement and high endorsement do not establish a clinical diagnosis or causal effect."
   ))
 write_out(limits, "M4H/limitations.csv")
+
+# Model 2. Keep observed eligibility fixed when varying the treatment of DK.
+# The complete-only restriction changes the denominator and is labelled separately.
+weighted <- study(weights=TRUE)
+stopifnot(identical(weighted$ID,d$ID))
+cases <- function(data,mat,tag) data.frame(Scenario=tag,paired_levels(paired_country(data,mat)))
+high <- x
+high[is.na(high)] <- 4
+cc <- complete.cases(x)
+scenario <- list(cases(weighted,x,"Observed / DK supplies no endorsement"),
+                 cases(weighted,high,"Upper bound / DK strongly agrees"),
+                 cases(weighted[cc,],x[cc,],"Six substantive answers only"))
+item_scenarios <- list(data.frame(Scenario="Observed",item_pairs(weighted,strata=FALSE)))
+score_scenarios <- list(data.frame(Scenario="Observed",mean_scores(weighted)))
+for(method in c("polr","pmm")) {
+  iter <- comp[[paste0(method,"_iterations")]][1]
+  path <- outpath(sprintf("M4C/fy27/%s_m20_iter%d/paired_pooled.csv",method,iter))
+  if (file.exists(path) && comp[[paste0(method,"_status")]][1]!="Not run or pooling unavailable") {
+    pooled <- csv_in(path)
+    ref <- paired_country(weighted)
+    stopifnot(identical(pooled$Country,ref$Country),all(pooled$N==ref$N),
+              identical(pooled$Region,ref$Region))
+    for (stem in c("scores","items")) {
+      csv <- file.path(dirname(path),paste0(stem,"_pooled.csv"))
+      if (!file.exists(csv)) next
+      value <- data.frame(Scenario=paste("Mean across imputations",method),csv_in(csv))
+      stopifnot(sum(value$N[value$Level=="Overall"])==32787L*if(stem=="items") 6L else 1L)
+      if (stem=="scores") score_scenarios[[method]] <- value else item_scenarios[[method]] <- value
+    }
+    scenario[[method]] <- data.frame(Scenario=paste("Mean across imputations",method),paired_levels(pooled))
+  }
+}
+write_out(do.call(rbind,scenario),"M4H/threshold_sensitivity.csv")
+write_out(do.call(rbind,item_scenarios),"M4H/item_sensitivity.csv")
+write_out(do.call(rbind,score_scenarios),"M4H/score_sensitivity.csv")

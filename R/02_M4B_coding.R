@@ -11,6 +11,10 @@ for (i in seq_along(items)) {
   stopifnot(identical(opts,c("strongly agree","somewhat agree","somewhat disagree","strongly disagree","dont know")))
   d[[items[i]]] <- ifelse(raw %in% 1:4,5-raw,NA_real_)
 }
+d$Score <- rowMeans(d[items],na.rm=TRUE)
+d$Score[!d$Eligible] <- NA_real_
+stopifnot(all(d$Score[d$Eligible]>=1 & d$Score[d$Eligible]<=4))
+# Six-item sum is only a completeness cross-check. Analyses use Score.
 d$Total <- rowSums(d[items],na.rm=FALSE)
 stopifnot(sum(!is.na(d$Total[d$Eligible]))==30075,
           all(d$Total[d$Complete] %in% 6:24), all(is.na(d$Total[d$Valid<6])))
@@ -97,7 +101,7 @@ put(codes,"codes");put(labels,"labels")
 num <- cbind(codes[setdiff(names(codes),"Online_Languages")],x[langs])
 stopifnot(all(vapply(num,is.numeric,logical(1))))
 write_out(labels,"extracts/Ithra_Full_40002.csv")
-write_out(labels[d$Eligible,],"extracts/Ithra_LLM_33102.csv")
+write_out(labels[d$Eligible,],"extracts/Ithra_LLM_32787.csv")
 write_out(num,"extracts/Ithra_Codes_40002.csv")
 cfg <- config
 cfg$Question <- unname(book$q[cfg$Field])

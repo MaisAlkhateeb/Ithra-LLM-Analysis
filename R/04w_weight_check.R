@@ -21,7 +21,7 @@ strata4 <- function(g) {
   constant <- function(k) all(vapply(split(w,k),function(x) diff(range(x))<1e-8,logical(1)))
   sex <- as.character(g$Gender)
   if (constant(sex)) return(list(name="Gender",id=sex))
-  # Compare with the provider's general age bands, keeping 65 and older together.
+  # Audit the original provider bands in all 40,002 cases. Analysis tables use the six study age groups.
   band <- cut(g$Age,c(17,24,54,64,Inf),labels=c("18-24","25-54","55-64","65+"))
   if (constant(paste(sex,band))) return(list(name="Gender and age band",id=paste(sex,band)))
   field <- switch(country,"Kuwait"="QNATIONALITYCODE_KU",
@@ -70,13 +70,14 @@ for (country in sort(unique(full4$Country))) {
 }
 checks4 <- do.call(rbind,checks4)
 cells4 <- do.call(rbind,cells4)
-stopifnot(sum(cells4$Full_n)==40002L,sum(checks4$Eligible_n)==33102L,
+stopifnot(sum(cells4$Full_n)==40002L,sum(checks4$Eligible_n)==32787L,
           max(abs(checks4$Residual_from_target))<1e-5)
 put_w(checks4,"country_weight_audit")
 put_w(cells4[order(-cells4$Maximum),],"weight_cells")
 
 # Compare the same respondents and valid ratings under both estimators.
 r4w <- m4d_agreement(eligible4,m4d_groups(eligible4),eligible4$Weight)
+r4w$Basis <- ifelse(r4w$Level=="Country","Within country","Pooled valid responses")
 main4w <- r4w[r4w$AgeGroup=="All" & r4w$Gender=="All",]
 if (file.exists(file.path("output","M4D","agreement.csv"))) {
   previous4 <- read.csv(file.path("output","M4D","agreement.csv"),fileEncoding="UTF-8")
@@ -106,7 +107,7 @@ v <- cells4[which.max(cells4$Maximum),]
 notes <- data.frame(Topic=c("Scope","Estimator","Country balance","Within-country pattern",
                             "Largest observed cell weight","Interpretation","Effective n","Open question"),
   Explanation=c(
-    "Optional check only. All primary tables use the original unweighted counts.",
+    "Item-level comparison of 32,787 AI users aged 18 to 84. Overall and regional rates pool valid responses.",
     "Difference in percentage points equals weighted minus unweighted agreement. The same valid answers enter both.",
     sprintf("All full country weights sum to %.2f each. Divide this by the full country n for the country factor.",target),
     "The within-country multiplier divides the mean cell weight by the country factor. Patterns describe the observed file.",

@@ -10,13 +10,13 @@ if ("Female" %in% levels(d$Gender)) d$Gender <- relevel(d$Gender, ref="Female")
 d$Country <- factor(d$Country)
 stopifnot(nlevels(d$Country) == 50)
 fit_gender <- function(key) {
-  is_total <- key == "Total"
+  is_total <- key == "Score"
   a <- d[!is.na(d[[key]]), c("Gender", "Age", "Country", key)]
   a$y <- if (is_total) a[[key]] else as.integer(a[[key]] >= 3)
   a <- droplevels(a)
   a$male_or_second <- as.integer(a$Gender == levels(a$Gender)[2])
   # Use observed age in years and fixed country intercepts. The natural
-  # spline allows a curved age effect, even for the 85-year-old respondent.
+  # spline allows a curved age effect, using the same ages in every model.
   fm <- y ~ male_or_second + splines::ns(Age, df=3) + Country
   fit <- if (is_total) lm(fm, data=a) else glm(fm, data=a, family=binomial())
   if (!is_total && !isTRUE(fit$converged)) stop("Logistic failure in ", key)
@@ -46,12 +46,12 @@ gender_summary <- function(key) {
     vals <- d[[key]][d$Gender == g]
     x <- vals[!is.na(vals)]
     data.frame(outcome=key, gender=g, group_n=length(vals), valid_n=length(x),
-               missing_n=sum(is.na(vals)), mean_rating_or_total=mean(x), sd=sd(x),
-               agree_n=if (key=="Total") NA_integer_ else sum(x>=3),
-               agree_pct=if (key=="Total") NA_real_ else 100*mean(x>=3))
+               missing_n=sum(is.na(vals)), mean_rating_or_score=mean(x), sd=sd(x),
+               agree_n=if (key=="Score") NA_integer_ else sum(x>=3),
+               agree_pct=if (key=="Score") NA_real_ else 100*mean(x>=3))
   }))
 }
-targets <- c(items, "Total")
+targets <- c(items, "Score")
 write_out(do.call(rbind, lapply(targets, gender_summary)), "M4G/gender_descriptive.csv")
 ans <- do.call(rbind, lapply(targets, fit_gender))
 ans$holm_p_seven <- p.adjust(ans$p, method="holm")

@@ -8,14 +8,19 @@ locate <- function(var,pattern) {
   if(length(p)!=1L || !file.exists(p)) stop("Supply one workbook in input/ or set ",var," to its path.")
   p
 }
-select_fields <- function(h){
+select_fields <- function(h,book=NULL){
   spec <- c(setdiff(config$Field,c("QREGION_*","Q2026_CC10_Coded")),"QAGECODE","QAGECODE_UAE_SA","QAGECODE_KU",
             "Q2026_CC1r9","Q2026_HEALTHSOURCE1r7","Q2026_HEALTHSOURCE_2_3r3","allwt","QNATIONALITYCODE_KU","QNATIONALITYCODE_SA","QNATIONALITYCODE_UAE","QREGION_US_CODE")
+  spec <- union(spec,c("QUCLALONELINESS_SCORE","Q2026SC1","Q2023ET7"))
+  if(!is.null(book)) {
+    dk <- with(book$levels,Field[tolower(gsub("[^a-zA-Z]","",Label))=="dontknow"])
+    spec <- union(spec,intersect(h,dk))
+  }
   if(!all(spec %in% h)) stop("Missing fields: ",paste(setdiff(spec,h),collapse=", "))
   reg <- grep("^QREGION_[A-Z]{2}$",h,value=TRUE)
   lang <- grep("^Q2026_CC10_Codedr[0-9]+$",h,value=TRUE)
-  stopifnot(length(reg)==50,length(lang)==100,!anyDuplicated(c(spec,reg,lang)))
-  c(spec,reg,lang)
+  stopifnot(length(reg)==50,length(lang)==100,!anyDuplicated(spec))
+  unique(c(spec,reg,lang))
 }
 input_books <- function(){
   need("readxl")
@@ -25,7 +30,7 @@ input_books <- function(){
   key <- as.data.frame(readxl::read_excel(key_path,sheet="Answer Key",range="B5:D3234",
        col_names=c("key","link","txt"),col_types="text",trim_ws=TRUE))[c("key","txt")]
   h <- names(readxl::read_excel(data_path,sheet="Data",n_max=0,.name_repair="minimal"))
-  pick <- select_fields(h)
+  pick <- select_fields(h,parse_book(key))
   if(anyDuplicated(h[h %in% pick])) stop("Duplicate source headers.")
   message("Importing ",length(pick)," fields from ",basename(data_path),". Allow a few minutes for the large sheet.")
   r <- as.data.frame(readxl::read_excel(data_path,sheet="Data",col_types=ifelse(h %in% pick,"numeric","skip"),

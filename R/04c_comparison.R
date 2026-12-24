@@ -12,6 +12,7 @@ h <- h[order(-h$People_pct,h$Country),]
 h$Rank <- seq_len(nrow(h))
 write_out(h[c(1:5,46:50),],"M4D/Table_04_high_and_low.csv")
 reg <- subset(ts,Level!="Country")
+stopifnot(all(reg$Minimum>=1),all(reg$Maximum<=4))
 ix <- match(reg$Region,subset(hi,Level!="Country")$Region)
 for(j in items) {
  p <- subset(a,Level!="Country" & Item==j)
@@ -20,6 +21,7 @@ for(j in items) {
 reg$Mean_of_six_pct <- rowMeans(reg[items])
 reg$At_least_5_n <- subset(hi,Level!="Country")$People_n[ix]
 reg$At_least_5_pct <- 100*reg$At_least_5_n/reg$Complete_n
+reg$Basis <- "Pooled unweighted respondents. Means use complete scores (1-4). Item percentages use valid ratings per item."
 write_out(reg,"M4D/Table_04b_regional.csv")
 file_refs <- file.path("input", c("AI_delegation_Fig2.csv","Gaming_Fig1.csv","Social_Fig2_private.csv"))
 if(!all(file.exists(file_refs))) {
@@ -68,8 +70,8 @@ if(!all(file.exists(file_refs))) {
   write_out(met,"M4D/Article_item_means.csv")
   overview <- data.frame(Panel=c("Ithra A","Ithra B","AI delegation","Gaming","Social media","Low wellbeing"),
     Survey=c(2026,2026,rep(2023,4)),Countries=c(50,50,rep(35,4)),
-    Sample_n=c(33102,33102,30994,24733,30994,30994),
-    Population=c(rep("Prior AI users aged 18 to 85",2),"Adults online","Past-year gamers",rep("Adults with symptom data",2)),
+    Sample_n=c(32787,32787,30994,24733,30994,30994),
+    Population=c(rep("AI users aged 18 to 84 with 4-6 valid ratings",2),"Adults online","Past-year gamers",rep("Adults with symptom data",2)),
     Event=c(rep("Strongly or somewhat agree",2),"Would delegate a role","Symptom present","Item >= 4 of 5","Item <= 2 of 5"),
     Items=c(6,6,4,9,9,5),Basis=c(rep("Unweighted, valid per item",2),rep("Weighted within country",4)),
     Order=c("Global, mean of six","Regional, mean of six","Source figure order","Source figure order","Five region groups","Five region groups"),
@@ -102,14 +104,14 @@ if(!all(file.exists(file_refs))) {
   }
   fmt <- function(x,digits=1)ifelse(is.na(x),"-",formatC(x,format="f",digits=digits))
   z <- overview
-  panel("What each percentage measures","Figures A and B use the same countries, items and estimates. Only the order changes.",
+  panel("What each percentage measures","Figures A and B use the same item estimates. Regional rows in Figure B pool valid responses.",
     c("Panel","Year","Countries","Study n","Items","Event","Basis","Display"),
     z[c(1:4,7,6,8,9)],c(15,6,8,7,5,24,22,19),c(2,3,4),c(
     "1   AI delegation. Yankouskaya et al. (2026), AI & Society, Fig. 2. DOI 10.1007/s00146-026-02858-5.",
     "2   Gaming. Yankouskaya et al. (2026), ECCE, Fig. 1. DOI 10.1145/3822301.3822305.",
     "3   Social media and low wellbeing. Beyond a straight line, review manuscript, Fig. 2. For internal use only."),c(1,6,7,8))
   text(4,41,"How to read the comparison",adj=0,cex=1.45,font=2,col=ink)
-  explain <- c("The 2026 study includes 33,102 prior AI users aged 18-85. A respondent contributes to each item with a valid answer.",
+  explain <- c("The 2026 study includes 32,787 AI users aged 18-84 with four or more valid ratings. Item denominators exclude DK.",
    "Article 1 covers adults online, Article 2 covers past-year gamers and Article 3 requires symptom data. All three use the 2023 survey.",
    "The next page shows all 50 countries. A dash identifies one of the 15 countries missing from the earlier figures.",
    "The third page gives each country equal influence. The shared-country column uses the same 35 countries for every item.",
@@ -133,7 +135,7 @@ if(!all(file.exists(file_refs))) {
   panel("Item percentages across countries","All-country and shared-country means use equal country contributions. The article text is shown separately.",
      c("Outcome","Item","Countries","All (%)","Shared 35","Minimum","Maximum","Text (%)","Review"),
      cv,c(23,16,9,9,10,9,9,8,7),c(6,10,19,28),
-     c("A dash means no separate article-text value was used. Country means use the displayed cells, rounded in the source figures.",
+     c("A dash means no separate article-text value was used. Previous studies use the rounded percentages printed in their figures.",
      "Check flags differences above 0.10 percentage points for the gaming figure or 0.55 for AI delegation, allowing for rounding in both sources.",
      "Ranges refer to all countries in each figure. The social media manuscript is a review copy. Its results should remain private."),c(1,2),5)
   dev.off()
