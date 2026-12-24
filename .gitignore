@@ -1,0 +1,23 @@
+# Only the reviewed source manifest is eligible for publication.
+*
+!/.gitignore
+!/.ithra-managed
+!/README.md
+!/Ithra.Rproj
+!/install.R
+!/run.R
+!/start.R
+!/config/
+!/config/columns.csv
+!/config/regions.csv
+!/config/code_files.txt
+!/R/
+!/R/*.R
+!/server/
+!/server/*.sh
+!/server/stage.slurm
+!/tests/
+!/tests/*.R
+!/docs/
+!/docs/server.md
+!/docs/publishing.md
