@@ -126,14 +126,21 @@ hh_target <- function(dat,step=.32) {
   }
 }
 
-hh_pilot <- function(dat) {
+hh_pilot <- function(dat,strong=FALSE) {
   fn <- hh_target(dat)
   eta <- 1.6*qlogis((dat$Y+.5)/(dat$N+1))
   init <- c(colMeans(eta),log(c(.9,.4,2)),c(eta))
   K <- length(init)
+  lo <- c(rep(-Inf,6),rep(-5,3),rep(-Inf,K-9))
+  hi <- c(rep(Inf,6),rep(log(7),3),rep(Inf,K-9))
+  # For the rarer endpoint the joint mode collapses the interaction scale.
+  # Optimise the remaining parameters at a working SD of 0.25 log-odds.
+  # This fixes only the initialization and metric. Every HMC step below
+  # estimates all three scales freely with the original likelihood and priors.
+  if (strong) init[8] <- lo[8] <- hi[8] <- log(.25)
   fit <- optim(init,function(x) fn(x)$value,function(x) fn(x)$grad,
-    method="L-BFGS-B",lower=c(rep(-Inf,6),rep(-5,3),rep(-Inf,K-9)),
-    upper=c(rep(Inf,6),rep(log(7),3),rep(Inf,K-9)),control=list(factr=10,maxit=1500L))
+    method="L-BFGS-B",lower=lo,upper=hi,
+    control=list(factr=if(strong) 100 else 10,maxit=if(strong) 4000L else 1500L))
   q <- fit$par
   if (fit$convergence!=0 || any(q[7:9]<=-4.99) || any(q[7:9]>=log(6.99)))
     stop("Pilot reached a bound or failed to converge.")
@@ -148,6 +155,12 @@ hh_pilot <- function(dat) {
   graderr <- max(abs(fd-approx$grad))
   if (graderr>1e-4 || err>1e-5) stop("Check gradient and quadrature resolution.")
   H <- optimHess(q,function(x) fn(x)$value,function(x) fn(x)$grad)
+  if (strong) {
+    # Block-diagonal preconditioner in the scale coordinate. 5 contrasts
+    # per country give approximate log-SD information 2*5*G.
+    H[8,] <- H[,8] <- 0
+    H[8,8] <- 10*nrow(eta)
+  }
   L <- backsolve(chol(H),diag(K))
   stopifnot(max(abs(crossprod(L,H%*%L)-diag(K)))<1e-5)
   whiten <- function(z) {
@@ -156,16 +169,17 @@ hh_pilot <- function(dat) {
   }
   list(center=q,L=L,target=whiten,gradient_error=graderr,grid_error=err)
 }
-hh_fit <- function(dat,folder,workers=1L,read_only=FALSE) {
+hh_fit <- function(dat,folder,workers=1L,read_only=FALSE,strong=FALSE) {
   stopifnot(workers %in% 1:4)
   seeds <- 20270100L + 1:4
   label <- c(paste0("mu_R",7:12),"log_sd_country","log_sd_item_country","log_sd_person",
              c(outer(dat$countries,paste0("R",7:12),paste,sep="_")))
-  spec <- list(version="logit-v1",data=dat,seeds=seeds,kept=2000L,warmup=2000L)
+  spec <- list(version=if(strong) "strong-logit-v2" else "logit-v1",data=dat,seeds=seeds,kept=2000L,warmup=2000L)
   paths <- file.path(folder,paste0("chain_",1:4,".rds"))
   load_chain <- function(k) {
     f <- readRDS(paths[k])
     a <- f$chain
+    hh_check_chain(a,spec)
     if (!identical(f$spec,spec) || a$seed!=seeds[k] || a$warmup!=spec$warmup ||
         nrow(a$draws)!=spec$kept || !identical(colnames(a$draws),label) ||
         any(!is.finite(a$draws))) stop("Incompatible or incomplete chain ",k,". Keep separate runs in separate directories.")
@@ -177,7 +191,7 @@ hh_fit <- function(dat,folder,workers=1L,read_only=FALSE) {
   if (length(todo)) {
     if (read_only) stop("Run fit first. Missing chains ",paste(todo,collapse=", "))
     hh_compile()
-    p <- hh_pilot(dat)
+    p <- hh_pilot(dat,strong)
     write.csv(data.frame(gradient_error=p$gradient_error,grid_error=p$grid_error,
                          warmup=spec$warmup,retained=spec$kept,chains=4L),
               file.path(folder,"pilot.csv"),row.names=FALSE)
@@ -328,4 +342,18 @@ hh_report <- function(d, chains, folder) {
     count_replicated_median=median(T[,4]))
   save_tab(out,"predictive_summary")
   invisible(out)
+}
+
+hh_workers <- function() {
+  jobs <- as.integer(Sys.getenv("ITHRA_CHAINS","1"))
+  cores <- as.integer(Sys.getenv("SLURM_CPUS_PER_TASK",if(nzchar(Sys.getenv("SLURM_JOB_ID"))) "1" else "4"))
+  if (!jobs %in% 1:4 || !is.finite(cores) || jobs>cores || (.Platform$OS.type=="windows" && jobs>1L))
+    stop("Choose ITHRA_CHAINS between 1 and 4 within your CPU allocation. Use 1 on Windows.")
+  jobs
+}
+
+hh_check_chain <- function(a,spec) {
+  stopifnot(is.matrix(a$diagnostics),is.numeric(a$diagnostics),
+            nrow(a$diagnostics)==spec$warmup+spec$kept,
+            all(c("accepted","accept_prob","delta_H","step_size","steps") %in% colnames(a$diagnostics)))
 }
