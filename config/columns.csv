@@ -1,0 +1,51 @@
+Group,Construct,Column,Field
+Identifiers and survey administration,Respondent identification,Respondent_ID,UniqueID
+"Demographics, household and socioeconomic characteristics",Age,Age_Years,QAGE
+"Demographics, household and socioeconomic characteristics",Gender,Gender,QGENDER
+"Demographics, household and socioeconomic characteristics",Education level,Education_Level,QEDUCATION
+"Demographics, household and socioeconomic characteristics",Employment status,Employment_Status,QEMPLOYMENT
+"Demographics, household and socioeconomic characteristics",Number of children under 18,Under18_Children_Count,QCHILDREN_NUM
+"Demographics, household and socioeconomic characteristics",Household size,Household_Size,QHOUSEHOLDSIZE
+"Demographics, household and socioeconomic characteristics",Household income,Income_Harmonized_USD_Band,QINCOME_SUM
+"Demographics, household and socioeconomic characteristics",Religious affiliation,Religious_Affiliation,Q2026_RELIGION
+"Country, region and survey language",Country,Country,QCOUNTRY
+"Country, region and survey language",Residence region,Residence_Region,QREGION_*
+"Country, region and survey language",Survey language,Survey_Language,Language
+"Country, region and survey language",First language,First_Language,Q2026LANGUAGE
+"Country, region and survey language",Online languages,Online_Languages,Q2026_CC10_Coded
+Use of AI and large language models,AI familiarity,AI_Familiarity,Q2026_AISCREEN1
+Use of AI and large language models,AI adoption,AI_Ever_Used,Q2023ET8_NEW
+Use of AI and large language models,AI usage frequency,AI_Use_Frequency,Q2026_AISCREEN2
+Use of AI and large language models,Relational LLM dependency,AI07_Share_Intimate_Details,Q2026_LLMDEPENDr7
+Use of AI and large language models,Relational LLM dependency,AI08_Humanlike_Interaction,Q2026_LLMDEPENDr8
+Use of AI and large language models,Relational LLM dependency,AI09_Feel_Less_Alone,Q2026_LLMDEPENDr9
+Use of AI and large language models,Relational LLM dependency,AI10_Improve_Real_World_Interactions,Q2026_LLMDEPENDr10
+Use of AI and large language models,Relational LLM dependency,AI11_Need_Less_Human_Contact,Q2026_LLMDEPENDr11
+Use of AI and large language models,Relational LLM dependency,AI12_Feel_Understood,Q2026_LLMDEPENDr12
+Psychological wellbeing and social connection,Life satisfaction,Life_Satisfaction_Response,Q2023OECDSATISFACTION
+Psychological wellbeing and social connection,Sleep quality,Sleep_Quality_Response,QJSQMSLEEP
+Psychological wellbeing and social connection,Loneliness (UCLA-3),UCLA_Lack_Companionship,METRIC_A13_QUCLALONELINESS1
+Psychological wellbeing and social connection,Loneliness (UCLA-3),UCLA_Feel_Left_Out,METRIC_A13_QUCLALONELINESS2
+Psychological wellbeing and social connection,Loneliness (UCLA-3),UCLA_Feel_Isolated,METRIC_A13_QUCLALONELINESS3
+Psychological wellbeing and social connection,Depressive symptoms (PHQ-2),PHQ_Little_Interest,METRIC_A14_QWHOPHQ2_1
+Psychological wellbeing and social connection,Depressive symptoms (PHQ-2),PHQ_Depressed_Mood,METRIC_A14_QWHOPHQ2_2
+Psychological wellbeing and social connection,Social connection,Social_Connection_Response,QCONNECTION2
+Psychological wellbeing and social connection,Number of close friends available for help,Close_Friends_For_Help_Count,QCONNECTION3b
+Psychological wellbeing and social connection,Number of close friends met online,Close_Friends_Met_Online_Count,Q2026SC2
+Psychological wellbeing and social connection,Online friend ratio,Provider_Online_Friend_Ratio,ONLINE_FRIEND_RATIO_SCORE
+Psychological wellbeing and social connection,Autonomy,Autonomy_Agreement,Q2023TLr2
+Psychological wellbeing and social connection,Competence,Competence_Agreement,Q2023TLr3
+Psychological wellbeing and social connection,Relatedness,Relatedness_Agreement,Q2023TLr4
+Individualism and religious commitment,Horizontal individualism,HI_Depend_On_Self,QINDCOLr1
+Individualism and religious commitment,Horizontal individualism,HI_Rely_On_Self,QINDCOLr2
+Individualism and religious commitment,Horizontal individualism,HI_Do_Own_Thing,QINDCOLr3
+Individualism and religious commitment,Horizontal individualism,HI_Independent_Identity,QINDCOLr4
+Individualism and religious commitment,Vertical individualism,VI_Outperform_Others,QINDCOLr5
+Individualism and religious commitment,Vertical individualism,VI_Winning,QINDCOLr6
+Individualism and religious commitment,Vertical individualism,VI_Competition,QINDCOLr7
+Individualism and religious commitment,Vertical individualism,VI_Tense_When_Outperformed,QINDCOLr8
+Individualism and religious commitment,Religious commitment,Faith_Deepen_Understanding,QRCINEWr1
+Individualism and religious commitment,Religious commitment,Religion_Answers_Questions,QRCINEWr2
+Individualism and religious commitment,Religious commitment,Faith_Guides_Life,QRCINEWr3
+Individualism and religious commitment,Religious commitment,Faith_Influences_Dealings,QRCINEWr4
+Individualism and religious commitment,Religious commitment,Private_Religious_Reflection,QRCINEWr5
