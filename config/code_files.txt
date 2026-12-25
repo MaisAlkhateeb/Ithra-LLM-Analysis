@@ -50,6 +50,7 @@ R/07h_strong.R
 R/07i_threshold.R
 R/07j_item_models.R
 R/07k_slopes.R
+R/07l_joint_kernel.R
 R/08a_sensitivity.R
 R/08b_posterior.R
 R/08c_mixed.R
@@ -62,6 +63,8 @@ R/08i_item_ppc.R
 R/08j_item_eval.R
 R/08k_item_revision.R
 R/08l_item_comparison.R
+R/08m_mask_ppc.R
+R/08n_joint.R
 R/09_overview.R
 R/09_report.R
 R/09_tables.R
@@ -78,5 +81,6 @@ tests/hierarchical.R
 tests/threshold.R
 tests/slopes.R
 tests/item_revision.R
+tests/joint.R
 docs/server.md
 docs/publishing.md
