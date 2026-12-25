@@ -23,7 +23,54 @@ The Bayesian models use unweighted observed data. The item models omit DK rating
 
 The separate `models` and `adjusted` stages retain weighted and unweighted item estimates, the continuous 1–4 mean, both classifications and the corresponding gender regressions. The `verify` stage checks equal averages across 50 countries to two decimal places, including 46.81% unweighted and 46.97% weighted for agreement, and 11.35% and 11.39% for strong agreement. The four Bayesian outcomes are binary. The continuous mean remains a separate analysis.
 
-### Run all four
+## Check the item models against the completed run
+
+Use this optional sequence after `bayes-four` finishes. Keep the original prepared cohort and M4G output in the same checkout. The sequence writes to `output/M4G/extensions/`. It leaves the original four fits and both participant classifications untouched.
+
+| Version | What changes for both 1A and 1B |
+|---|---|
+| Original hierarchical | Each item has a country-specific baseline. All six share the same participant effect. |
+| v2 | Adds two coefficients for answering four or five questions, with six as the reference. Both have independent zero-centred normal priors with SD 1.5. |
+| v3 | Keeps v2 and allows a different positive loading on the participant effect for each item. The geometric mean loading is one. Five orthonormal contrasts of the log loadings have independent zero-centred normal priors with SD 0.35. |
+| v4 | Fits a separate Bayesian log-linear model of the entire observed response pattern for each participant. It retains the country and country-by-item effects. Flexible endorsement counts and pairwise associations replace the normal participant intercept. |
+
+For v4, the likelihood for a person is a categorical distribution over all binary patterns on the items they rated. Its log mass is the sum of country-specific item effects for endorsed items, the response-availability coefficient times the number endorsed, a curve for that count and centred pair products. Subtract the log sum of exponentials over the possible patterns for the same answered subset. The derivatives and probabilities are computed by exact enumeration. There are 22 possible subsets of four to six answered items.
+
+Each of the three count curves has the constant and linear components removed. This gives 12 independent contrasts with zero-centred normal priors of SD 2. For each observed pair, the product uses the two binary responses centred at 0.5. Pair coefficients sum to zero, leaving 14 orthonormal contrasts with zero-centred normal priors of SD 0.5. The other priors match v2. Both country variance components are estimated during sampling. The v4 coefficients have a different interpretation from v3 loadings. Compare predictions on the same outcomes.
+
+The count curves and pair terms explicitly target the full-sample checks. Good in-sample fit on those summaries is expected by design. Give priority to the held-out pattern and count log scores and inspect the separate rating and event Brier scores for tradeoffs. All six candidate fits are exploratory.
+
+These unweighted fits condition on the number of ratings supplied. They omit DK ratings and preserve each person's observed items during prediction. The coefficients for response availability describe associations. They cannot establish why a person chose DK. The models use the same 32,787 participants and the same country-stratified split as the original. Each version fits the full cohort and separately trains on 26,227 people to predict 38,708 ratings from 6,560 other people. Reusing the split makes these comparisons exploratory.
+
+### Run all three revisions on an existing Linux server
+
+From the project directory with the R environment active and four CPUs available, run this block once. The launcher runs each stage in order. It checks and reuses compatible saved chains on restart.
+
+```bash
+umask 077
+mkdir -p logs
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 ITHRA_CHAINS=4
+nohup bash server/start.sh --local --no-publish item-revisions > logs/item_revisions.log 2>&1 </dev/null &
+echo $! > logs/item_revisions.pid
+disown
+tail -f logs/item_revisions.log
+```
+
+Press Ctrl+C to leave the log viewer. Check for `Finished item-compare`. To run a single stage, replace `item-revisions` with its name in the following sequence. Do not run a second job in the same directory while the first is active.
+
+1. `item-check` tests gradients, numerical integration, response masks and nesting.
+2. `item-v2-1a` and `item-v2-1b` test response availability.
+3. `item-v3-1a` and `item-v3-1b` test the extra item loadings.
+4. `item-v4-1a` and `item-v4-1b` fit joint response patterns.
+5. `item-compare` assembles the comparisons.
+
+### Read the comparison
+
+Start with `output/M4G/extensions/comparison/performance.csv`. Within each endpoint, lower held-out rating Brier scores and higher log probabilities for complete observed patterns indicate better predictions. The event columns evaluate the implied probability of reaching four observed endorsements. The `count_tv_pct` field is half the sum of absolute differences between observed and predicted held-out frequencies over the 18 bins, divided by 6,560 and multiplied by 100. Lower is better. The original export lacks the count log score and pair checks. Those fields remain missing for the original. The intervals in `paired_changes.csv` resample 50 countries in 5,000 paired replicates conditional on the fitted predictions.
+
+Check `diagnostics.csv` separately from predictive fit. For each endpoint and version, examine `full/predictive_counts.csv` for the 18 possible combinations of ratings supplied and endorsements, and `full/predictive_pairs.csv` for the 15 item pairs. These are pointwise 95% predictive intervals. The 300 country-by-item rates can fit well even if the joint responses do not. An extreme tail (below 0.025 or above 0.975) flags model mismatch. A zero means no replicate reached the observed discrepancy in 8,000 draws. Do not select a model solely by the number of intervals missed.
+
+## Run all four original Bayesian models
 
 Use the private input setup below. Install R packages once on a permitted node. The server needs a C++ compiler and make. Each fit runs four chains. With one CPU, set `ITHRA_CHAINS=1` to run them sequentially. With four allocated CPUs, use the commands below. The launcher requests the configured CPUs for the sampling stages on Slurm.
 
