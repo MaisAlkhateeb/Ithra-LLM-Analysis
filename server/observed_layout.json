@@ -1,0 +1,2291 @@
+{
+  "xl/workbook.xml": "<?xml version='1.0' encoding='UTF-8'?>\n<x:workbook xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:bookViews><x:workbookView activeTab=\"0\"/></x:bookViews><x:sheets><x:sheet xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" name=\"Overview\" sheetId=\"1\" r:id=\"Rd08d0f2cd47e4fb1\"/><x:sheet xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" name=\"Global ranking\" sheetId=\"2\" r:id=\"R30db3c3c55974726\"/><x:sheet xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" name=\"Regional ranking\" sheetId=\"3\" r:id=\"Red4c003d6e0d4550\"/><x:sheet xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" name=\"Benchmarks\" sheetId=\"4\" r:id=\"R4355133f7c5343d3\"/><x:sheet xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" name=\"By region\" sheetId=\"5\" r:id=\"R6f3ddeec40dd4525\"/><x:sheet xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" name=\"By age\" sheetId=\"6\" r:id=\"R63dd5fce601e4569\"/><x:sheet xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" name=\"By gender\" sheetId=\"7\" r:id=\"Rf420f00cedd64572\"/><x:sheet xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" name=\"By country\" sheetId=\"8\" r:id=\"Ra9370a0364084560\"/><x:sheet xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" name=\"Subgroups\" sheetId=\"9\" r:id=\"R798e33c4dd654499\"/></x:sheets><x:definedNames><x:definedName name=\"_xlnm.Print_Area\" localSheetId=\"8\">'Subgroups'!$A$1</x:definedName><x:definedName name=\"_xlnm.Print_Titles\" localSheetId=\"1\">'Global ranking'!$1:$8</x:definedName><x:definedName name=\"_xlnm.Print_Titles\" localSheetId=\"2\">'Regional ranking'!$1:$8</x:definedName><x:definedName name=\"_xlnm.Print_Titles\" localSheetId=\"3\">'Benchmarks'!$1:$8</x:definedName><x:definedName name=\"_xlnm.Print_Titles\" localSheetId=\"4\">'By region'!$1:$8</x:definedName><x:definedName name=\"_xlnm.Print_Titles\" localSheetId=\"5\">'By age'!$1:$8</x:definedName><x:definedName name=\"_xlnm.Print_Titles\" localSheetId=\"6\">'By gender'!$1:$8</x:definedName><x:definedName name=\"_xlnm.Print_Titles\" localSheetId=\"7\">'By country'!$1:$8</x:definedName></x:definedNames><x:calcPr calcMode=\"autoNoTable\" iterate=\"1\" iterateCount=\"100\" iterateDelta=\"0.001\"/></x:workbook>",
+  "xl/styles.xml": "<?xml version='1.0' encoding='UTF-8'?>\n<x:styleSheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:numFmts count=\"4\"><x:numFmt numFmtId=\"200\" formatCode=\"#,##0\"/><x:numFmt numFmtId=\"201\" formatCode=\"0.00%\"/><x:numFmt numFmtId=\"202\" formatCode=\"0.000\"/><x:numFmt numFmtId=\"203\" formatCode=\"+0.00;-0.00;0.00\"/></x:numFmts><x:fonts count=\"8\"><x:font><x:sz val=\"11\"/><x:name val=\"Helvetica Neue\"/></x:font><x:font><x:sz val=\"10\"/><x:color rgb=\"FF132F43\"/><x:name val=\"Helvetica Neue\"/></x:font><x:font><x:b/><x:sz val=\"14\"/><x:color rgb=\"FF233B50\"/><x:name val=\"Helvetica Neue\"/></x:font><x:font><x:b/><x:sz val=\"10\"/><x:color rgb=\"FF336B87\"/><x:name val=\"Helvetica Neue\"/></x:font><x:font><x:i/><x:sz val=\"10\"/><x:color rgb=\"FF3C6175\"/><x:name val=\"Helvetica Neue\"/></x:font><x:font><x:b/><x:sz val=\"10\"/><x:color rgb=\"FF233B50\"/><x:name val=\"Helvetica Neue\"/></x:font><x:font><x:b/><x:sz val=\"10\"/><x:color rgb=\"FF132F43\"/><x:name val=\"Helvetica Neue\"/></x:font><x:font><x:sz val=\"10\"/><x:color rgb=\"FFC6D3DB\"/><x:name val=\"Helvetica Neue\"/></x:font></x:fonts><x:fills count=\"4\"><x:fill><x:patternFill patternType=\"none\"/></x:fill><x:fill><x:patternFill patternType=\"gray125\"/></x:fill><x:fill><x:patternFill patternType=\"solid\"><x:fgColor rgb=\"FFF2F2F2\"/></x:patternFill></x:fill><x:fill><x:patternFill patternType=\"solid\"><x:fgColor rgb=\"FFD9E8ED\"/></x:patternFill></x:fill></x:fills><x:borders count=\"6\"><x:border><x:left/><x:right/><x:top/><x:bottom/><x:diagonal/></x:border><x:border><x:left/><x:right/><x:top/><x:bottom style=\"thin\"><x:color rgb=\"FF9EC2CE\"/></x:bottom><x:diagonal/></x:border><x:border><x:left style=\"thin\"><x:color rgb=\"FFC8DBE1\"/></x:left><x:right/><x:top style=\"thin\"><x:color rgb=\"FFC8DBE1\"/></x:top><x:bottom style=\"thin\"><x:color rgb=\"FFC8DBE1\"/></x:bottom><x:diagonal/></x:border><x:border><x:left/><x:right/><x:top style=\"thin\"><x:color rgb=\"FFC8DBE1\"/></x:top><x:bottom style=\"thin\"><x:color rgb=\"FFC8DBE1\"/></x:bottom><x:diagonal/></x:border><x:border><x:left/><x:right style=\"thin\"><x:color rgb=\"FFC8DBE1\"/></x:right><x:top style=\"thin\"><x:color rgb=\"FFC8DBE1\"/></x:top><x:bottom style=\"thin\"><x:color rgb=\"FFC8DBE1\"/></x:bottom><x:diagonal/></x:border><x:border><x:left/><x:right/><x:top style=\"thin\"><x:color rgb=\"FFABC8D2\"/></x:top><x:bottom/><x:diagonal/></x:border></x:borders><x:cellStyleXfs count=\"1\"><x:xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf></x:cellStyleXfs><x:cellXfs count=\"31\"><x:xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"1\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"1\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"2\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"2\" fillId=\"0\" borderId=\"1\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"3\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"4\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"1\" fillId=\"2\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"5\" fillId=\"2\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"5\" fillId=\"2\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment horizontal=\"center\" vertical=\"center\"/></x:xf><x:xf numFmtId=\"200\" fontId=\"1\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"200\" fontId=\"1\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment horizontal=\"right\" vertical=\"center\"/></x:xf><x:xf numFmtId=\"201\" fontId=\"1\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"201\" fontId=\"1\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment horizontal=\"right\" vertical=\"center\"/></x:xf><x:xf numFmtId=\"202\" fontId=\"1\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"202\" fontId=\"1\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment horizontal=\"right\" vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"6\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"200\" fontId=\"6\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment horizontal=\"right\" vertical=\"center\"/></x:xf><x:xf numFmtId=\"201\" fontId=\"6\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment horizontal=\"right\" vertical=\"center\"/></x:xf><x:xf numFmtId=\"202\" fontId=\"6\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment horizontal=\"right\" vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"7\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyFont=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"1\" fillId=\"3\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"5\" fillId=\"3\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"5\" fillId=\"3\" borderId=\"2\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"5\" fillId=\"3\" borderId=\"3\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"5\" fillId=\"3\" borderId=\"4\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"203\" fontId=\"1\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"203\" fontId=\"1\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment horizontal=\"right\" vertical=\"center\"/></x:xf><x:xf numFmtId=\"0\" fontId=\"6\" fillId=\"0\" borderId=\"5\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment vertical=\"center\"/></x:xf><x:xf numFmtId=\"200\" fontId=\"6\" fillId=\"0\" borderId=\"5\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment horizontal=\"right\" vertical=\"center\"/></x:xf><x:xf numFmtId=\"201\" fontId=\"6\" fillId=\"0\" borderId=\"5\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><x:alignment horizontal=\"right\" vertical=\"center\"/></x:xf></x:cellXfs><x:cellStyles count=\"1\"><x:cellStyle name=\"Normal\" xfId=\"0\"/></x:cellStyles></x:styleSheet>",
+  "xl/theme/theme1.xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><a:theme name=\"ChatGPT\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\"><a:themeElements><a:clrScheme name=\"ChatGPT\"><a:dk1><a:sysClr val=\"windowText\" lastClr=\"000000\" /></a:dk1><a:lt1><a:sysClr val=\"window\" lastClr=\"FFFFFF\" /></a:lt1><a:dk2><a:srgbClr val=\"0E2841\" /></a:dk2><a:lt2><a:srgbClr val=\"E8E8E8\" /></a:lt2><a:accent1><a:srgbClr val=\"156082\" /></a:accent1><a:accent2><a:srgbClr val=\"E97132\" /></a:accent2><a:accent3><a:srgbClr val=\"196B24\" /></a:accent3><a:accent4><a:srgbClr val=\"0F9ED5\" /></a:accent4><a:accent5><a:srgbClr val=\"A02B93\" /></a:accent5><a:accent6><a:srgbClr val=\"4EA72E\" /></a:accent6><a:hlink><a:srgbClr val=\"467886\" /></a:hlink><a:folHlink><a:srgbClr val=\"96607D\" /></a:folHlink></a:clrScheme><a:fontScheme name=\"Office\"><a:majorFont><a:latin typeface=\"Helvetica Neue\" /><a:ea typeface=\"Calibri Light\" /><a:cs typeface=\"Calibri Light\" /></a:majorFont><a:minorFont><a:latin typeface=\"Helvetica Neue\" /><a:ea typeface=\"Calibri\" /><a:cs typeface=\"Calibri\" /></a:minorFont></a:fontScheme><a:fmtScheme name=\"ChatGPT\"><a:fillStyleLst><a:solidFill><a:schemeClr val=\"phClr\" /></a:solidFill><a:gradFill><a:gsLst><a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"67000\" /><a:lumMod val=\"110000\" /><a:satMod val=\"105000\" /></a:schemeClr></a:gs><a:gs pos=\"50000\"><a:schemeClr val=\"phClr\"><a:tint val=\"73000\" /><a:lumMod val=\"105000\" /><a:satMod val=\"103000\" /></a:schemeClr></a:gs><a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:tint val=\"81000\" /><a:lumMod val=\"105000\" /><a:satMod val=\"109000\" /></a:schemeClr></a:gs></a:gsLst><a:lin ang=\"5400000\" scaled=\"0\" /></a:gradFill><a:gradFill><a:gsLst><a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"94000\" /><a:lumMod val=\"102000\" /><a:satMod val=\"103000\" /></a:schemeClr></a:gs><a:gs pos=\"50000\"><a:schemeClr val=\"phClr\"><a:shade val=\"100000\" /><a:lumMod val=\"100000\" /><a:satMod val=\"110000\" /></a:schemeClr></a:gs><a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:shade val=\"78000\" /><a:lumMod val=\"99000\" /><a:satMod val=\"120000\" /></a:schemeClr></a:gs></a:gsLst><a:lin ang=\"5400000\" scaled=\"0\" /></a:gradFill></a:fillStyleLst><a:lnStyleLst><a:ln w=\"12700\"><a:solidFill><a:schemeClr val=\"phClr\" /></a:solidFill><a:prstDash val=\"solid\" /></a:ln><a:ln w=\"19050\"><a:solidFill><a:schemeClr val=\"phClr\" /></a:solidFill><a:prstDash val=\"solid\" /></a:ln><a:ln w=\"25400\"><a:solidFill><a:schemeClr val=\"phClr\" /></a:solidFill><a:prstDash val=\"solid\" /></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst /></a:effectStyle><a:effectStyle><a:effectLst /></a:effectStyle><a:effectStyle><a:effectLst><a:outerShdw blurRad=\"57150\" dist=\"19050\" dir=\"5400000\"><a:srgbClr val=\"000000\"><a:alpha val=\"63000\" /></a:srgbClr></a:outerShdw></a:effectLst></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val=\"phClr\" /></a:solidFill><a:solidFill><a:schemeClr val=\"phClr\"><a:tint val=\"95000\" /><a:satMod val=\"170000\" /></a:schemeClr></a:solidFill><a:gradFill><a:gsLst><a:gs pos=\"0\"><a:schemeClr val=\"phClr\"><a:tint val=\"93000\" /><a:shade val=\"98000\" /><a:lumMod val=\"102000\" /><a:satMod val=\"150000\" /></a:schemeClr></a:gs><a:gs pos=\"50000\"><a:schemeClr val=\"phClr\"><a:tint val=\"98000\" /><a:shade val=\"90000\" /><a:lumMod val=\"103000\" /><a:satMod val=\"130000\" /></a:schemeClr></a:gs><a:gs pos=\"100000\"><a:schemeClr val=\"phClr\"><a:shade val=\"63000\" /><a:satMod val=\"120000\" /></a:schemeClr></a:gs></a:gsLst><a:lin ang=\"5400000\" scaled=\"0\" /></a:gradFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>",
+  "xl/sharedStrings.xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><x:sst xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" />",
+  "xl/worksheets/sheet1.xml": {
+    "shell": "<?xml version='1.0' encoding='UTF-8'?>\n<x:worksheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sheetPr><x:tabColor rgb=\"FF233B50\"/><x:pageSetUpPr fitToPage=\"1\"/></x:sheetPr><x:sheetViews><x:sheetView showGridLines=\"0\" workbookViewId=\"0\"/></x:sheetViews><x:sheetFormatPr defaultRowHeight=\"15\"/><x:cols><x:col min=\"1\" max=\"1\" width=\"2.83203125\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"2\" max=\"2\" width=\"24\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"3\" max=\"3\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"4\" max=\"4\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"5\" max=\"5\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"6\" max=\"6\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"7\" max=\"7\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"8\" max=\"8\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"9\" max=\"9\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"10\" max=\"10\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"11\" max=\"11\" width=\"13\" hidden=\"0\" customWidth=\"1\"/></x:cols><!--REPLACE_ROWS--><x:conditionalFormatting sqref=\"D9:D16\"><x:cfRule type=\"colorScale\" priority=\"1\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.42\"/><x:cfvo type=\"num\" val=\"0.85\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:conditionalFormatting sqref=\"E9:E16\"><x:cfRule type=\"colorScale\" priority=\"2\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.18\"/><x:cfvo type=\"num\" val=\"0.4\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:pageMargins left=\"0.25\" right=\"0.25\" top=\"0.25\" bottom=\"0.25\" header=\"0.1\" footer=\"0.1\"/><x:pageSetup fitToWidth=\"1\" fitToHeight=\"0\" orientation=\"landscape\"/></x:worksheet>",
+    "styles": [
+      [
+        "22",
+        {
+          "B": 4,
+          "C": 4,
+          "D": 4,
+          "E": 4,
+          "F": 4,
+          "G": 4,
+          "H": 4,
+          "I": 4,
+          "J": 4,
+          "K": 4
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 5,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2
+        }
+      ],
+      [
+        "7",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 6,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2
+        }
+      ],
+      [
+        "6",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 9,
+          "C": 9,
+          "D": 9,
+          "E": 9,
+          "F": 9,
+          "G": 9,
+          "H": 9,
+          "I": 9,
+          "J": 9,
+          "K": 9
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 16,
+          "C": 17,
+          "D": 18,
+          "E": 18,
+          "F": 17,
+          "G": 17,
+          "H": 17,
+          "I": 17,
+          "J": 17,
+          "K": 19
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 2,
+          "C": 11,
+          "D": 13,
+          "E": 13,
+          "F": 11,
+          "G": 11,
+          "H": 11,
+          "I": 11,
+          "J": 11,
+          "K": 15
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "A": 20,
+          "B": 23,
+          "C": 24,
+          "D": 24,
+          "E": 24,
+          "F": 24,
+          "G": 24,
+          "H": 24,
+          "I": 24,
+          "J": 24,
+          "K": 25
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 16,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2
+        }
+      ]
+    ],
+    "blocks": [
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        5,
+        6,
+        3
+      ],
+      [
+        7,
+        7,
+        4
+      ],
+      [
+        8,
+        8,
+        5
+      ],
+      [
+        9,
+        9,
+        6
+      ],
+      [
+        10,
+        16,
+        7
+      ],
+      [
+        17,
+        17,
+        8
+      ],
+      [
+        18,
+        18,
+        9
+      ],
+      [
+        19,
+        23,
+        3
+      ],
+      [
+        24,
+        24,
+        8
+      ],
+      [
+        25,
+        25,
+        9
+      ],
+      [
+        26,
+        32,
+        10
+      ],
+      [
+        33,
+        33,
+        8
+      ],
+      [
+        34,
+        39,
+        10
+      ],
+      [
+        40,
+        40,
+        8
+      ],
+      [
+        41,
+        42,
+        3
+      ]
+    ]
+  },
+  "xl/worksheets/sheet2.xml": {
+    "shell": "<?xml version='1.0' encoding='UTF-8'?>\n<x:worksheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sheetPr><x:tabColor rgb=\"FF336B87\"/><x:pageSetUpPr fitToPage=\"1\"/></x:sheetPr><x:sheetViews><x:sheetView showGridLines=\"0\" workbookViewId=\"0\"><x:pane xSplit=\"3\" ySplit=\"8\" topLeftCell=\"D9\" activePane=\"bottomRight\" state=\"frozen\"/></x:sheetView></x:sheetViews><x:sheetFormatPr defaultRowHeight=\"15\"/><x:cols><x:col min=\"1\" max=\"1\" width=\"2.83203125\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"2\" max=\"2\" width=\"24\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"3\" max=\"3\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"4\" max=\"4\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"5\" max=\"5\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"6\" max=\"6\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"7\" max=\"7\" width=\"12\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"8\" max=\"8\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"9\" max=\"9\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"10\" max=\"10\" width=\"12\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"11\" max=\"11\" width=\"11\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"12\" max=\"12\" width=\"11\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"13\" max=\"13\" width=\"11\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"14\" max=\"14\" width=\"11\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"15\" max=\"15\" width=\"11\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"16\" max=\"16\" width=\"11\" hidden=\"0\" customWidth=\"1\"/></x:cols><!--REPLACE_ROWS--><x:conditionalFormatting sqref=\"E9:E58\"><x:cfRule type=\"colorScale\" priority=\"1\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.42\"/><x:cfvo type=\"num\" val=\"0.85\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:conditionalFormatting sqref=\"H9:H58\"><x:cfRule type=\"colorScale\" priority=\"2\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.18\"/><x:cfvo type=\"num\" val=\"0.4\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:conditionalFormatting sqref=\"K9:P58\"><x:cfRule type=\"colorScale\" priority=\"3\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.42\"/><x:cfvo type=\"num\" val=\"0.85\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:pageMargins left=\"0.25\" right=\"0.25\" top=\"0.25\" bottom=\"0.25\" header=\"0.1\" footer=\"0.1\"/><x:pageSetup fitToWidth=\"1\" fitToHeight=\"0\" orientation=\"landscape\"/><x:tableParts count=\"1\"><x:tablePart xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" r:id=\"Rbb01a1fb0f3846e2\"/></x:tableParts></x:worksheet>",
+    "styles": [
+      [
+        "22",
+        {
+          "B": 4,
+          "C": 4,
+          "D": 4,
+          "E": 4,
+          "F": 4,
+          "G": 4,
+          "H": 4,
+          "I": 4,
+          "J": 4,
+          "K": 4,
+          "L": 4,
+          "M": 4,
+          "N": 4,
+          "O": 4,
+          "P": 4
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 5,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2,
+          "N": 2,
+          "O": 2,
+          "P": 2
+        }
+      ],
+      [
+        "7",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2,
+          "N": 2,
+          "O": 2,
+          "P": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 6,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2,
+          "N": 2,
+          "O": 2,
+          "P": 2
+        }
+      ],
+      [
+        "6",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2,
+          "N": 2,
+          "O": 2,
+          "P": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 9,
+          "C": 9,
+          "D": 9,
+          "E": 9,
+          "F": 9,
+          "G": 9,
+          "H": 9,
+          "I": 9,
+          "J": 9,
+          "K": 9,
+          "L": 9,
+          "M": 9,
+          "N": 9,
+          "O": 9,
+          "P": 9
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 11,
+          "E": 13,
+          "F": 11,
+          "G": 11,
+          "H": 13,
+          "I": 11,
+          "J": 11,
+          "K": 13,
+          "L": 13,
+          "M": 13,
+          "N": 13,
+          "O": 13,
+          "P": 13
+        }
+      ]
+    ],
+    "blocks": [
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        5,
+        6,
+        3
+      ],
+      [
+        7,
+        7,
+        4
+      ],
+      [
+        8,
+        8,
+        5
+      ],
+      [
+        9,
+        58,
+        6
+      ]
+    ]
+  },
+  "xl/tables/table1.xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><x:table id=\"1\" name=\"GlobalrankingTable\" displayName=\"GlobalrankingTable\" ref=\"B8:P58\" headerRowCount=\"1\" totalsRowCount=\"0\" totalsRowShown=\"0\" xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:autoFilter ref=\"B8:P58\" /><x:tableColumns count=\"15\"><x:tableColumn id=\"1\" name=\"Country\" /><x:tableColumn id=\"2\" name=\"Region\" /><x:tableColumn id=\"3\" name=\"Eligible\" /><x:tableColumn id=\"4\" name=\"Agree %\" /><x:tableColumn id=\"5\" name=\"World A\" /><x:tableColumn id=\"6\" name=\"Area A\" /><x:tableColumn id=\"7\" name=\"Strong %\" /><x:tableColumn id=\"8\" name=\"World S\" /><x:tableColumn id=\"9\" name=\"Area S\" /><x:tableColumn id=\"10\" name=\"R7\" /><x:tableColumn id=\"11\" name=\"R8\" /><x:tableColumn id=\"12\" name=\"R9\" /><x:tableColumn id=\"13\" name=\"R10\" /><x:tableColumn id=\"14\" name=\"R11\" /><x:tableColumn id=\"15\" name=\"R12\" /></x:tableColumns><x:tableStyleInfo name=\"TableStyleLight1\" showFirstColumn=\"0\" showLastColumn=\"0\" showRowStripes=\"0\" showColumnStripes=\"0\" /></x:table>",
+  "xl/worksheets/sheet3.xml": {
+    "shell": "<?xml version='1.0' encoding='UTF-8'?>\n<x:worksheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sheetPr><x:tabColor rgb=\"FF336B87\"/><x:pageSetUpPr fitToPage=\"1\"/></x:sheetPr><x:sheetViews><x:sheetView showGridLines=\"0\" workbookViewId=\"0\"><x:pane xSplit=\"3\" ySplit=\"8\" topLeftCell=\"D9\" activePane=\"bottomRight\" state=\"frozen\"/></x:sheetView></x:sheetViews><x:sheetFormatPr defaultRowHeight=\"15\"/><x:cols><x:col min=\"1\" max=\"1\" width=\"2.83203125\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"2\" max=\"2\" width=\"24\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"3\" max=\"3\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"4\" max=\"4\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"5\" max=\"5\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"6\" max=\"6\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"7\" max=\"7\" width=\"12\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"8\" max=\"8\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"9\" max=\"9\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"10\" max=\"10\" width=\"12\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"11\" max=\"11\" width=\"11\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"12\" max=\"12\" width=\"11\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"13\" max=\"13\" width=\"11\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"14\" max=\"14\" width=\"11\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"15\" max=\"15\" width=\"11\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"16\" max=\"16\" width=\"11\" hidden=\"0\" customWidth=\"1\"/></x:cols><!--REPLACE_ROWS--><x:conditionalFormatting sqref=\"E9:E58\"><x:cfRule type=\"colorScale\" priority=\"1\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.42\"/><x:cfvo type=\"num\" val=\"0.85\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:conditionalFormatting sqref=\"H9:H58\"><x:cfRule type=\"colorScale\" priority=\"2\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.18\"/><x:cfvo type=\"num\" val=\"0.4\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:conditionalFormatting sqref=\"K9:P58\"><x:cfRule type=\"colorScale\" priority=\"3\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.42\"/><x:cfvo type=\"num\" val=\"0.85\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:pageMargins left=\"0.25\" right=\"0.25\" top=\"0.25\" bottom=\"0.25\" header=\"0.1\" footer=\"0.1\"/><x:pageSetup fitToWidth=\"1\" fitToHeight=\"0\" orientation=\"landscape\"/><x:tableParts count=\"1\"><x:tablePart xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" r:id=\"R8a57ae4245fd4c12\"/></x:tableParts></x:worksheet>",
+    "styles": [
+      [
+        "22",
+        {
+          "B": 4,
+          "C": 4,
+          "D": 4,
+          "E": 4,
+          "F": 4,
+          "G": 4,
+          "H": 4,
+          "I": 4,
+          "J": 4,
+          "K": 4,
+          "L": 4,
+          "M": 4,
+          "N": 4,
+          "O": 4,
+          "P": 4
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 5,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2,
+          "N": 2,
+          "O": 2,
+          "P": 2
+        }
+      ],
+      [
+        "7",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2,
+          "N": 2,
+          "O": 2,
+          "P": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 6,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2,
+          "N": 2,
+          "O": 2,
+          "P": 2
+        }
+      ],
+      [
+        "6",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2,
+          "N": 2,
+          "O": 2,
+          "P": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 9,
+          "C": 9,
+          "D": 9,
+          "E": 9,
+          "F": 9,
+          "G": 9,
+          "H": 9,
+          "I": 9,
+          "J": 9,
+          "K": 9,
+          "L": 9,
+          "M": 9,
+          "N": 9,
+          "O": 9,
+          "P": 9
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 11,
+          "E": 13,
+          "F": 11,
+          "G": 11,
+          "H": 13,
+          "I": 11,
+          "J": 11,
+          "K": 13,
+          "L": 13,
+          "M": 13,
+          "N": 13,
+          "O": 13,
+          "P": 13
+        }
+      ]
+    ],
+    "blocks": [
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        5,
+        6,
+        3
+      ],
+      [
+        7,
+        7,
+        4
+      ],
+      [
+        8,
+        8,
+        5
+      ],
+      [
+        9,
+        58,
+        6
+      ]
+    ]
+  },
+  "xl/tables/table2.xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><x:table id=\"2\" name=\"RegionalrankingTable\" displayName=\"RegionalrankingTable\" ref=\"B8:P58\" headerRowCount=\"1\" totalsRowCount=\"0\" totalsRowShown=\"0\" xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:autoFilter ref=\"B8:P58\" /><x:tableColumns count=\"15\"><x:tableColumn id=\"1\" name=\"Country\" /><x:tableColumn id=\"2\" name=\"Region\" /><x:tableColumn id=\"3\" name=\"Eligible\" /><x:tableColumn id=\"4\" name=\"Agree %\" /><x:tableColumn id=\"5\" name=\"World A\" /><x:tableColumn id=\"6\" name=\"Area A\" /><x:tableColumn id=\"7\" name=\"Strong %\" /><x:tableColumn id=\"8\" name=\"World S\" /><x:tableColumn id=\"9\" name=\"Area S\" /><x:tableColumn id=\"10\" name=\"R7\" /><x:tableColumn id=\"11\" name=\"R8\" /><x:tableColumn id=\"12\" name=\"R9\" /><x:tableColumn id=\"13\" name=\"R10\" /><x:tableColumn id=\"14\" name=\"R11\" /><x:tableColumn id=\"15\" name=\"R12\" /></x:tableColumns><x:tableStyleInfo name=\"TableStyleLight1\" showFirstColumn=\"0\" showLastColumn=\"0\" showRowStripes=\"0\" showColumnStripes=\"0\" /></x:table>",
+  "xl/worksheets/sheet4.xml": {
+    "shell": "<?xml version='1.0' encoding='UTF-8'?>\n<x:worksheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sheetPr><x:tabColor rgb=\"FF336B87\"/><x:pageSetUpPr fitToPage=\"1\"/></x:sheetPr><x:sheetViews><x:sheetView showGridLines=\"0\" workbookViewId=\"0\"><x:pane xSplit=\"4\" ySplit=\"8\" topLeftCell=\"E9\" activePane=\"bottomRight\" state=\"frozen\"/></x:sheetView></x:sheetViews><x:sheetFormatPr defaultRowHeight=\"15\"/><x:cols><x:col min=\"1\" max=\"1\" width=\"2.83203125\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"2\" max=\"2\" width=\"24\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"3\" max=\"3\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"4\" max=\"4\" width=\"16\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"5\" max=\"5\" width=\"12\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"6\" max=\"6\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"7\" max=\"7\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"8\" max=\"8\" width=\"12\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"9\" max=\"9\" width=\"12\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"10\" max=\"10\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"11\" max=\"11\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"12\" max=\"12\" width=\"12\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"13\" max=\"13\" width=\"13\" hidden=\"0\" customWidth=\"1\"/></x:cols><!--REPLACE_ROWS--><x:conditionalFormatting sqref=\"G9:G108\"><x:cfRule type=\"colorScale\" priority=\"1\"><x:colorScale><x:cfvo type=\"num\" val=\"-15\"/><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"15\"/><x:color rgb=\"FFF3D1BC\"/><x:color rgb=\"FFFFFFFF\"/><x:color rgb=\"FFB1DBE6\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:conditionalFormatting sqref=\"I9:I108\"><x:cfRule type=\"colorScale\" priority=\"2\"><x:colorScale><x:cfvo type=\"num\" val=\"-15\"/><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"15\"/><x:color rgb=\"FFF3D1BC\"/><x:color rgb=\"FFFFFFFF\"/><x:color rgb=\"FFB1DBE6\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:conditionalFormatting sqref=\"K9:K108\"><x:cfRule type=\"colorScale\" priority=\"3\"><x:colorScale><x:cfvo type=\"num\" val=\"-15\"/><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"15\"/><x:color rgb=\"FFF3D1BC\"/><x:color rgb=\"FFFFFFFF\"/><x:color rgb=\"FFB1DBE6\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:conditionalFormatting sqref=\"M9:M108\"><x:cfRule type=\"colorScale\" priority=\"4\"><x:colorScale><x:cfvo type=\"num\" val=\"-15\"/><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"15\"/><x:color rgb=\"FFF3D1BC\"/><x:color rgb=\"FFFFFFFF\"/><x:color rgb=\"FFB1DBE6\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:pageMargins left=\"0.25\" right=\"0.25\" top=\"0.25\" bottom=\"0.25\" header=\"0.1\" footer=\"0.1\"/><x:pageSetup fitToWidth=\"1\" fitToHeight=\"0\" orientation=\"landscape\"/><x:tableParts count=\"1\"><x:tablePart xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" r:id=\"R259b9c8f61704dbd\"/></x:tableParts></x:worksheet>",
+    "styles": [
+      [
+        "22",
+        {
+          "B": 4,
+          "C": 4,
+          "D": 4,
+          "E": 4,
+          "F": 4,
+          "G": 4,
+          "H": 4,
+          "I": 4,
+          "J": 4,
+          "K": 4,
+          "L": 4,
+          "M": 4
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 5,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2
+        }
+      ],
+      [
+        "7",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 6,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2
+        }
+      ],
+      [
+        "6",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 9,
+          "C": 9,
+          "D": 9,
+          "E": 9,
+          "F": 9,
+          "G": 9,
+          "H": 9,
+          "I": 9,
+          "J": 9,
+          "K": 9,
+          "L": 9,
+          "M": 9
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 13,
+          "F": 13,
+          "G": 27,
+          "H": 13,
+          "I": 27,
+          "J": 13,
+          "K": 27,
+          "L": 13,
+          "M": 27
+        }
+      ]
+    ],
+    "blocks": [
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        5,
+        6,
+        3
+      ],
+      [
+        7,
+        7,
+        4
+      ],
+      [
+        8,
+        8,
+        5
+      ],
+      [
+        9,
+        108,
+        6
+      ]
+    ]
+  },
+  "xl/tables/table3.xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><x:table id=\"3\" name=\"BenchmarksTable\" displayName=\"BenchmarksTable\" ref=\"B8:M108\" headerRowCount=\"1\" totalsRowCount=\"0\" totalsRowShown=\"0\" xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:autoFilter ref=\"B8:M108\" /><x:tableColumns count=\"12\"><x:tableColumn id=\"1\" name=\"Country\" /><x:tableColumn id=\"2\" name=\"Region\" /><x:tableColumn id=\"3\" name=\"Outcome\" /><x:tableColumn id=\"4\" name=\"Rate\" /><x:tableColumn id=\"5\" name=\"Region %\" /><x:tableColumn id=\"6\" name=\"Δ region\" /><x:tableColumn id=\"7\" name=\"Peers\" /><x:tableColumn id=\"8\" name=\"Δ peers\" /><x:tableColumn id=\"9\" name=\"Other 49\" /><x:tableColumn id=\"10\" name=\"Δ other 49\" /><x:tableColumn id=\"11\" name=\"All 50\" /><x:tableColumn id=\"12\" name=\"Δ all 50\" /></x:tableColumns><x:tableStyleInfo name=\"TableStyleLight1\" showFirstColumn=\"0\" showLastColumn=\"0\" showRowStripes=\"0\" showColumnStripes=\"0\" /></x:table>",
+  "xl/worksheets/sheet5.xml": {
+    "shell": "<?xml version='1.0' encoding='UTF-8'?>\n<x:worksheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sheetPr><x:tabColor rgb=\"FF336B87\"/><x:pageSetUpPr fitToPage=\"1\"/></x:sheetPr><x:sheetViews><x:sheetView showGridLines=\"0\" workbookViewId=\"0\"><x:pane xSplit=\"3\" ySplit=\"8\" topLeftCell=\"D9\" activePane=\"bottomRight\" state=\"frozen\"/></x:sheetView></x:sheetViews><x:sheetFormatPr defaultRowHeight=\"15\"/><x:cols><x:col min=\"1\" max=\"1\" width=\"2.83203125\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"2\" max=\"2\" width=\"24\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"3\" max=\"3\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"4\" max=\"4\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"5\" max=\"5\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"6\" max=\"6\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"7\" max=\"7\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"8\" max=\"8\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"9\" max=\"9\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"10\" max=\"10\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"11\" max=\"11\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"12\" max=\"12\" width=\"14\" hidden=\"0\" customWidth=\"1\"/></x:cols><!--REPLACE_ROWS--><x:conditionalFormatting sqref=\"J9:J57\"><x:cfRule type=\"colorScale\" priority=\"1\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.42\"/><x:cfvo type=\"num\" val=\"0.85\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:conditionalFormatting sqref=\"K9:K57\"><x:cfRule type=\"colorScale\" priority=\"2\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.18\"/><x:cfvo type=\"num\" val=\"0.4\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:pageMargins left=\"0.25\" right=\"0.25\" top=\"0.25\" bottom=\"0.25\" header=\"0.1\" footer=\"0.1\"/><x:pageSetup fitToWidth=\"1\" fitToHeight=\"0\" orientation=\"landscape\"/><x:tableParts count=\"1\"><x:tablePart xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" r:id=\"R08ec9e1a282745a4\"/></x:tableParts></x:worksheet>",
+    "styles": [
+      [
+        "22",
+        {
+          "B": 4,
+          "C": 4,
+          "D": 4,
+          "E": 4,
+          "F": 4,
+          "G": 4,
+          "H": 4,
+          "I": 4,
+          "J": 4,
+          "K": 4,
+          "L": 4
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 5,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "7",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 6,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "6",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 9,
+          "C": 9,
+          "D": 9,
+          "E": 9,
+          "F": 9,
+          "G": 9,
+          "H": 9,
+          "I": 9,
+          "J": 9,
+          "K": 9,
+          "L": 9
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 28,
+          "C": 28,
+          "D": 29,
+          "E": 29,
+          "F": 29,
+          "G": 29,
+          "H": 29,
+          "I": 29,
+          "J": 30,
+          "K": 30,
+          "L": 29
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 11,
+          "E": 11,
+          "F": 11,
+          "G": 11,
+          "H": 11,
+          "I": 11,
+          "J": 13,
+          "K": 13,
+          "L": 11
+        }
+      ]
+    ],
+    "blocks": [
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        5,
+        6,
+        3
+      ],
+      [
+        7,
+        7,
+        4
+      ],
+      [
+        8,
+        8,
+        5
+      ],
+      [
+        9,
+        9,
+        6
+      ],
+      [
+        10,
+        15,
+        7
+      ],
+      [
+        16,
+        16,
+        6
+      ],
+      [
+        17,
+        22,
+        7
+      ],
+      [
+        23,
+        23,
+        6
+      ],
+      [
+        24,
+        29,
+        7
+      ],
+      [
+        30,
+        30,
+        6
+      ],
+      [
+        31,
+        36,
+        7
+      ],
+      [
+        37,
+        37,
+        6
+      ],
+      [
+        38,
+        43,
+        7
+      ],
+      [
+        44,
+        44,
+        6
+      ],
+      [
+        45,
+        50,
+        7
+      ],
+      [
+        51,
+        51,
+        6
+      ],
+      [
+        52,
+        57,
+        7
+      ]
+    ]
+  },
+  "xl/tables/table4.xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><x:table id=\"4\" name=\"ByregionTable\" displayName=\"ByregionTable\" ref=\"B8:L57\" headerRowCount=\"1\" totalsRowCount=\"0\" totalsRowShown=\"0\" xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:autoFilter ref=\"B8:L57\" /><x:tableColumns count=\"11\"><x:tableColumn id=\"1\" name=\"Region\" /><x:tableColumn id=\"2\" name=\"Measure\" /><x:tableColumn id=\"3\" name=\"Eligible\" /><x:tableColumn id=\"4\" name=\"Base n\" /><x:tableColumn id=\"5\" name=\"DK cells\" /><x:tableColumn id=\"6\" name=\"Strong n\" /><x:tableColumn id=\"7\" name=\"A only\" /><x:tableColumn id=\"8\" name=\"Agree n\" /><x:tableColumn id=\"9\" name=\"Agree %\" /><x:tableColumn id=\"10\" name=\"Strong %\" /><x:tableColumn id=\"11\" name=\"Countries\" /></x:tableColumns><x:tableStyleInfo name=\"TableStyleLight1\" showFirstColumn=\"0\" showLastColumn=\"0\" showRowStripes=\"0\" showColumnStripes=\"0\" /></x:table>",
+  "xl/worksheets/sheet6.xml": {
+    "shell": "<?xml version='1.0' encoding='UTF-8'?>\n<x:worksheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sheetPr><x:tabColor rgb=\"FF336B87\"/><x:pageSetUpPr fitToPage=\"1\"/></x:sheetPr><x:sheetViews><x:sheetView showGridLines=\"0\" workbookViewId=\"0\"><x:pane xSplit=\"3\" ySplit=\"8\" topLeftCell=\"D9\" activePane=\"bottomRight\" state=\"frozen\"/></x:sheetView></x:sheetViews><x:sheetFormatPr defaultRowHeight=\"15\"/><x:cols><x:col min=\"1\" max=\"1\" width=\"2.83203125\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"2\" max=\"2\" width=\"24\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"3\" max=\"3\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"4\" max=\"4\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"5\" max=\"5\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"6\" max=\"6\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"7\" max=\"7\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"8\" max=\"8\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"9\" max=\"9\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"10\" max=\"10\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"11\" max=\"11\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"12\" max=\"12\" width=\"14\" hidden=\"0\" customWidth=\"1\"/></x:cols><!--REPLACE_ROWS--><x:conditionalFormatting sqref=\"J9:J50\"><x:cfRule type=\"colorScale\" priority=\"1\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.42\"/><x:cfvo type=\"num\" val=\"0.85\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:conditionalFormatting sqref=\"K9:K50\"><x:cfRule type=\"colorScale\" priority=\"2\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.18\"/><x:cfvo type=\"num\" val=\"0.4\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:pageMargins left=\"0.25\" right=\"0.25\" top=\"0.25\" bottom=\"0.25\" header=\"0.1\" footer=\"0.1\"/><x:pageSetup fitToWidth=\"1\" fitToHeight=\"0\" orientation=\"landscape\"/><x:tableParts count=\"1\"><x:tablePart xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" r:id=\"R496af35d60cf41ba\"/></x:tableParts></x:worksheet>",
+    "styles": [
+      [
+        "22",
+        {
+          "B": 4,
+          "C": 4,
+          "D": 4,
+          "E": 4,
+          "F": 4,
+          "G": 4,
+          "H": 4,
+          "I": 4,
+          "J": 4,
+          "K": 4,
+          "L": 4
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 5,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "7",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 6,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "6",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 9,
+          "C": 9,
+          "D": 9,
+          "E": 9,
+          "F": 9,
+          "G": 9,
+          "H": 9,
+          "I": 9,
+          "J": 9,
+          "K": 9,
+          "L": 9
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 28,
+          "C": 28,
+          "D": 29,
+          "E": 29,
+          "F": 29,
+          "G": 29,
+          "H": 29,
+          "I": 29,
+          "J": 30,
+          "K": 30,
+          "L": 29
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 11,
+          "E": 11,
+          "F": 11,
+          "G": 11,
+          "H": 11,
+          "I": 11,
+          "J": 13,
+          "K": 13,
+          "L": 11
+        }
+      ]
+    ],
+    "blocks": [
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        5,
+        6,
+        3
+      ],
+      [
+        7,
+        7,
+        4
+      ],
+      [
+        8,
+        8,
+        5
+      ],
+      [
+        9,
+        9,
+        6
+      ],
+      [
+        10,
+        15,
+        7
+      ],
+      [
+        16,
+        16,
+        6
+      ],
+      [
+        17,
+        22,
+        7
+      ],
+      [
+        23,
+        23,
+        6
+      ],
+      [
+        24,
+        29,
+        7
+      ],
+      [
+        30,
+        30,
+        6
+      ],
+      [
+        31,
+        36,
+        7
+      ],
+      [
+        37,
+        37,
+        6
+      ],
+      [
+        38,
+        43,
+        7
+      ],
+      [
+        44,
+        44,
+        6
+      ],
+      [
+        45,
+        50,
+        7
+      ]
+    ]
+  },
+  "xl/tables/table5.xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><x:table id=\"5\" name=\"ByageTable\" displayName=\"ByageTable\" ref=\"B8:L50\" headerRowCount=\"1\" totalsRowCount=\"0\" totalsRowShown=\"0\" xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:autoFilter ref=\"B8:L50\" /><x:tableColumns count=\"11\"><x:tableColumn id=\"1\" name=\"Age\" /><x:tableColumn id=\"2\" name=\"Measure\" /><x:tableColumn id=\"3\" name=\"Eligible\" /><x:tableColumn id=\"4\" name=\"Base n\" /><x:tableColumn id=\"5\" name=\"DK cells\" /><x:tableColumn id=\"6\" name=\"Strong n\" /><x:tableColumn id=\"7\" name=\"A only\" /><x:tableColumn id=\"8\" name=\"Agree n\" /><x:tableColumn id=\"9\" name=\"Agree %\" /><x:tableColumn id=\"10\" name=\"Strong %\" /><x:tableColumn id=\"11\" name=\"Countries\" /></x:tableColumns><x:tableStyleInfo name=\"TableStyleLight1\" showFirstColumn=\"0\" showLastColumn=\"0\" showRowStripes=\"0\" showColumnStripes=\"0\" /></x:table>",
+  "xl/worksheets/sheet7.xml": {
+    "shell": "<?xml version='1.0' encoding='UTF-8'?>\n<x:worksheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sheetPr><x:tabColor rgb=\"FF336B87\"/><x:pageSetUpPr fitToPage=\"1\"/></x:sheetPr><x:sheetViews><x:sheetView showGridLines=\"0\" workbookViewId=\"0\"><x:pane xSplit=\"3\" ySplit=\"8\" topLeftCell=\"D9\" activePane=\"bottomRight\" state=\"frozen\"/></x:sheetView></x:sheetViews><x:sheetFormatPr defaultRowHeight=\"15\"/><x:cols><x:col min=\"1\" max=\"1\" width=\"2.83203125\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"2\" max=\"2\" width=\"24\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"3\" max=\"3\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"4\" max=\"4\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"5\" max=\"5\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"6\" max=\"6\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"7\" max=\"7\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"8\" max=\"8\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"9\" max=\"9\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"10\" max=\"10\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"11\" max=\"11\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"12\" max=\"12\" width=\"14\" hidden=\"0\" customWidth=\"1\"/></x:cols><!--REPLACE_ROWS--><x:conditionalFormatting sqref=\"J9:J22\"><x:cfRule type=\"colorScale\" priority=\"1\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.42\"/><x:cfvo type=\"num\" val=\"0.85\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:conditionalFormatting sqref=\"K9:K22\"><x:cfRule type=\"colorScale\" priority=\"2\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.18\"/><x:cfvo type=\"num\" val=\"0.4\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:pageMargins left=\"0.25\" right=\"0.25\" top=\"0.25\" bottom=\"0.25\" header=\"0.1\" footer=\"0.1\"/><x:pageSetup fitToWidth=\"1\" fitToHeight=\"0\" orientation=\"landscape\"/><x:tableParts count=\"1\"><x:tablePart xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" r:id=\"Rca6841a2636b40d6\"/></x:tableParts></x:worksheet>",
+    "styles": [
+      [
+        "22",
+        {
+          "B": 4,
+          "C": 4,
+          "D": 4,
+          "E": 4,
+          "F": 4,
+          "G": 4,
+          "H": 4,
+          "I": 4,
+          "J": 4,
+          "K": 4,
+          "L": 4
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 5,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "7",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 6,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "6",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 9,
+          "C": 9,
+          "D": 9,
+          "E": 9,
+          "F": 9,
+          "G": 9,
+          "H": 9,
+          "I": 9,
+          "J": 9,
+          "K": 9,
+          "L": 9
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 28,
+          "C": 28,
+          "D": 29,
+          "E": 29,
+          "F": 29,
+          "G": 29,
+          "H": 29,
+          "I": 29,
+          "J": 30,
+          "K": 30,
+          "L": 29
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 11,
+          "E": 11,
+          "F": 11,
+          "G": 11,
+          "H": 11,
+          "I": 11,
+          "J": 13,
+          "K": 13,
+          "L": 11
+        }
+      ]
+    ],
+    "blocks": [
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        5,
+        6,
+        3
+      ],
+      [
+        7,
+        7,
+        4
+      ],
+      [
+        8,
+        8,
+        5
+      ],
+      [
+        9,
+        9,
+        6
+      ],
+      [
+        10,
+        15,
+        7
+      ],
+      [
+        16,
+        16,
+        6
+      ],
+      [
+        17,
+        22,
+        7
+      ]
+    ]
+  },
+  "xl/tables/table6.xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><x:table id=\"6\" name=\"BygenderTable\" displayName=\"BygenderTable\" ref=\"B8:L22\" headerRowCount=\"1\" totalsRowCount=\"0\" totalsRowShown=\"0\" xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:autoFilter ref=\"B8:L22\" /><x:tableColumns count=\"11\"><x:tableColumn id=\"1\" name=\"Gender\" /><x:tableColumn id=\"2\" name=\"Measure\" /><x:tableColumn id=\"3\" name=\"Eligible\" /><x:tableColumn id=\"4\" name=\"Base n\" /><x:tableColumn id=\"5\" name=\"DK cells\" /><x:tableColumn id=\"6\" name=\"Strong n\" /><x:tableColumn id=\"7\" name=\"A only\" /><x:tableColumn id=\"8\" name=\"Agree n\" /><x:tableColumn id=\"9\" name=\"Agree %\" /><x:tableColumn id=\"10\" name=\"Strong %\" /><x:tableColumn id=\"11\" name=\"Countries\" /></x:tableColumns><x:tableStyleInfo name=\"TableStyleLight1\" showFirstColumn=\"0\" showLastColumn=\"0\" showRowStripes=\"0\" showColumnStripes=\"0\" /></x:table>",
+  "xl/worksheets/sheet8.xml": {
+    "shell": "<?xml version='1.0' encoding='UTF-8'?>\n<x:worksheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sheetPr><x:tabColor rgb=\"FF336B87\"/><x:pageSetUpPr fitToPage=\"1\"/></x:sheetPr><x:sheetViews><x:sheetView showGridLines=\"0\" workbookViewId=\"0\"><x:pane xSplit=\"3\" ySplit=\"8\" topLeftCell=\"D9\" activePane=\"bottomRight\" state=\"frozen\"/></x:sheetView></x:sheetViews><x:sheetFormatPr defaultRowHeight=\"15\"/><x:cols><x:col min=\"1\" max=\"1\" width=\"2.83203125\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"2\" max=\"2\" width=\"24\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"3\" max=\"3\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"4\" max=\"4\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"5\" max=\"5\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"6\" max=\"6\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"7\" max=\"7\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"8\" max=\"8\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"9\" max=\"9\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"10\" max=\"10\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"11\" max=\"11\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"12\" max=\"12\" width=\"14\" hidden=\"0\" customWidth=\"1\"/></x:cols><!--REPLACE_ROWS--><x:conditionalFormatting sqref=\"J9:J358\"><x:cfRule type=\"colorScale\" priority=\"1\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.42\"/><x:cfvo type=\"num\" val=\"0.85\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:conditionalFormatting sqref=\"K9:K358\"><x:cfRule type=\"colorScale\" priority=\"2\"><x:colorScale><x:cfvo type=\"num\" val=\"0\"/><x:cfvo type=\"num\" val=\"0.18\"/><x:cfvo type=\"num\" val=\"0.4\"/><x:color rgb=\"FFFAFCFD\"/><x:color rgb=\"FFD3E9EF\"/><x:color rgb=\"FF82C1D5\"/></x:colorScale></x:cfRule></x:conditionalFormatting><x:pageMargins left=\"0.25\" right=\"0.25\" top=\"0.25\" bottom=\"0.25\" header=\"0.1\" footer=\"0.1\"/><x:pageSetup fitToWidth=\"1\" fitToHeight=\"0\" orientation=\"landscape\"/><x:tableParts count=\"1\"><x:tablePart xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" r:id=\"R62caf23fc02e4305\"/></x:tableParts></x:worksheet>",
+    "styles": [
+      [
+        "22",
+        {
+          "B": 4,
+          "C": 4,
+          "D": 4,
+          "E": 4,
+          "F": 4,
+          "G": 4,
+          "H": 4,
+          "I": 4,
+          "J": 4,
+          "K": 4,
+          "L": 4
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 5,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "7",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 6,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "6",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 9,
+          "C": 9,
+          "D": 9,
+          "E": 9,
+          "F": 9,
+          "G": 9,
+          "H": 9,
+          "I": 9,
+          "J": 9,
+          "K": 9,
+          "L": 9
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 28,
+          "C": 28,
+          "D": 29,
+          "E": 29,
+          "F": 29,
+          "G": 29,
+          "H": 29,
+          "I": 29,
+          "J": 30,
+          "K": 30,
+          "L": 29
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 11,
+          "E": 11,
+          "F": 11,
+          "G": 11,
+          "H": 11,
+          "I": 11,
+          "J": 13,
+          "K": 13,
+          "L": 11
+        }
+      ]
+    ],
+    "blocks": [
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        5,
+        6,
+        3
+      ],
+      [
+        7,
+        7,
+        4
+      ],
+      [
+        8,
+        8,
+        5
+      ],
+      [
+        9,
+        9,
+        6
+      ],
+      [
+        10,
+        15,
+        7
+      ],
+      [
+        16,
+        16,
+        6
+      ],
+      [
+        17,
+        22,
+        7
+      ],
+      [
+        23,
+        23,
+        6
+      ],
+      [
+        24,
+        29,
+        7
+      ],
+      [
+        30,
+        30,
+        6
+      ],
+      [
+        31,
+        36,
+        7
+      ],
+      [
+        37,
+        37,
+        6
+      ],
+      [
+        38,
+        43,
+        7
+      ],
+      [
+        44,
+        44,
+        6
+      ],
+      [
+        45,
+        50,
+        7
+      ],
+      [
+        51,
+        51,
+        6
+      ],
+      [
+        52,
+        57,
+        7
+      ],
+      [
+        58,
+        58,
+        6
+      ],
+      [
+        59,
+        64,
+        7
+      ],
+      [
+        65,
+        65,
+        6
+      ],
+      [
+        66,
+        71,
+        7
+      ],
+      [
+        72,
+        72,
+        6
+      ],
+      [
+        73,
+        78,
+        7
+      ],
+      [
+        79,
+        79,
+        6
+      ],
+      [
+        80,
+        85,
+        7
+      ],
+      [
+        86,
+        86,
+        6
+      ],
+      [
+        87,
+        92,
+        7
+      ],
+      [
+        93,
+        93,
+        6
+      ],
+      [
+        94,
+        99,
+        7
+      ],
+      [
+        100,
+        100,
+        6
+      ],
+      [
+        101,
+        106,
+        7
+      ],
+      [
+        107,
+        107,
+        6
+      ],
+      [
+        108,
+        113,
+        7
+      ],
+      [
+        114,
+        114,
+        6
+      ],
+      [
+        115,
+        120,
+        7
+      ],
+      [
+        121,
+        121,
+        6
+      ],
+      [
+        122,
+        127,
+        7
+      ],
+      [
+        128,
+        128,
+        6
+      ],
+      [
+        129,
+        134,
+        7
+      ],
+      [
+        135,
+        135,
+        6
+      ],
+      [
+        136,
+        141,
+        7
+      ],
+      [
+        142,
+        142,
+        6
+      ],
+      [
+        143,
+        148,
+        7
+      ],
+      [
+        149,
+        149,
+        6
+      ],
+      [
+        150,
+        155,
+        7
+      ],
+      [
+        156,
+        156,
+        6
+      ],
+      [
+        157,
+        162,
+        7
+      ],
+      [
+        163,
+        163,
+        6
+      ],
+      [
+        164,
+        169,
+        7
+      ],
+      [
+        170,
+        170,
+        6
+      ],
+      [
+        171,
+        176,
+        7
+      ],
+      [
+        177,
+        177,
+        6
+      ],
+      [
+        178,
+        183,
+        7
+      ],
+      [
+        184,
+        184,
+        6
+      ],
+      [
+        185,
+        190,
+        7
+      ],
+      [
+        191,
+        191,
+        6
+      ],
+      [
+        192,
+        197,
+        7
+      ],
+      [
+        198,
+        198,
+        6
+      ],
+      [
+        199,
+        204,
+        7
+      ],
+      [
+        205,
+        205,
+        6
+      ],
+      [
+        206,
+        211,
+        7
+      ],
+      [
+        212,
+        212,
+        6
+      ],
+      [
+        213,
+        218,
+        7
+      ],
+      [
+        219,
+        219,
+        6
+      ],
+      [
+        220,
+        225,
+        7
+      ],
+      [
+        226,
+        226,
+        6
+      ],
+      [
+        227,
+        232,
+        7
+      ],
+      [
+        233,
+        233,
+        6
+      ],
+      [
+        234,
+        239,
+        7
+      ],
+      [
+        240,
+        240,
+        6
+      ],
+      [
+        241,
+        246,
+        7
+      ],
+      [
+        247,
+        247,
+        6
+      ],
+      [
+        248,
+        253,
+        7
+      ],
+      [
+        254,
+        254,
+        6
+      ],
+      [
+        255,
+        260,
+        7
+      ],
+      [
+        261,
+        261,
+        6
+      ],
+      [
+        262,
+        267,
+        7
+      ],
+      [
+        268,
+        268,
+        6
+      ],
+      [
+        269,
+        274,
+        7
+      ],
+      [
+        275,
+        275,
+        6
+      ],
+      [
+        276,
+        281,
+        7
+      ],
+      [
+        282,
+        282,
+        6
+      ],
+      [
+        283,
+        288,
+        7
+      ],
+      [
+        289,
+        289,
+        6
+      ],
+      [
+        290,
+        295,
+        7
+      ],
+      [
+        296,
+        296,
+        6
+      ],
+      [
+        297,
+        302,
+        7
+      ],
+      [
+        303,
+        303,
+        6
+      ],
+      [
+        304,
+        309,
+        7
+      ],
+      [
+        310,
+        310,
+        6
+      ],
+      [
+        311,
+        316,
+        7
+      ],
+      [
+        317,
+        317,
+        6
+      ],
+      [
+        318,
+        323,
+        7
+      ],
+      [
+        324,
+        324,
+        6
+      ],
+      [
+        325,
+        330,
+        7
+      ],
+      [
+        331,
+        331,
+        6
+      ],
+      [
+        332,
+        337,
+        7
+      ],
+      [
+        338,
+        338,
+        6
+      ],
+      [
+        339,
+        344,
+        7
+      ],
+      [
+        345,
+        345,
+        6
+      ],
+      [
+        346,
+        351,
+        7
+      ],
+      [
+        352,
+        352,
+        6
+      ],
+      [
+        353,
+        358,
+        7
+      ]
+    ]
+  },
+  "xl/tables/table7.xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><x:table id=\"7\" name=\"BycountryTable\" displayName=\"BycountryTable\" ref=\"B8:L358\" headerRowCount=\"1\" totalsRowCount=\"0\" totalsRowShown=\"0\" xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:autoFilter ref=\"B8:L358\" /><x:tableColumns count=\"11\"><x:tableColumn id=\"1\" name=\"Country\" /><x:tableColumn id=\"2\" name=\"Measure\" /><x:tableColumn id=\"3\" name=\"Eligible\" /><x:tableColumn id=\"4\" name=\"Base n\" /><x:tableColumn id=\"5\" name=\"DK cells\" /><x:tableColumn id=\"6\" name=\"Strong n\" /><x:tableColumn id=\"7\" name=\"A only\" /><x:tableColumn id=\"8\" name=\"Agree n\" /><x:tableColumn id=\"9\" name=\"Agree %\" /><x:tableColumn id=\"10\" name=\"Strong %\" /><x:tableColumn id=\"11\" name=\"Countries\" /></x:tableColumns><x:tableStyleInfo name=\"TableStyleLight1\" showFirstColumn=\"0\" showLastColumn=\"0\" showRowStripes=\"0\" showColumnStripes=\"0\" /></x:table>",
+  "xl/worksheets/sheet9.xml": {
+    "shell": "<?xml version='1.0' encoding='UTF-8'?>\n<x:worksheet xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:sheetPr><x:tabColor rgb=\"FF99AFBB\"/><x:pageSetUpPr fitToPage=\"1\"/></x:sheetPr><x:sheetViews><x:sheetView showGridLines=\"0\" workbookViewId=\"0\"><x:pane xSplit=\"3\" ySplit=\"8\" topLeftCell=\"D9\" activePane=\"bottomRight\" state=\"frozen\"/></x:sheetView></x:sheetViews><x:sheetFormatPr defaultRowHeight=\"15\"/><x:cols><x:col min=\"1\" max=\"1\" width=\"2.83203125\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"2\" max=\"2\" width=\"24\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"3\" max=\"3\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"4\" max=\"4\" width=\"12\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"5\" max=\"5\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"6\" max=\"6\" width=\"12\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"7\" max=\"7\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"8\" max=\"8\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"9\" max=\"9\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"10\" max=\"10\" width=\"13\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"11\" max=\"11\" width=\"12\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"12\" max=\"12\" width=\"12\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"13\" max=\"13\" width=\"14\" hidden=\"0\" customWidth=\"1\"/><x:col min=\"14\" max=\"14\" width=\"12\" hidden=\"0\" customWidth=\"1\"/></x:cols><!--REPLACE_ROWS--><x:pageMargins left=\"0.25\" right=\"0.25\" top=\"0.25\" bottom=\"0.25\" header=\"0.1\" footer=\"0.1\"/><x:pageSetup fitToWidth=\"1\" fitToHeight=\"0\" orientation=\"landscape\"/><x:tableParts count=\"1\"><x:tablePart xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" r:id=\"R25312d889705417c\"/></x:tableParts></x:worksheet>",
+    "styles": [
+      [
+        "22",
+        {
+          "B": 4,
+          "C": 4,
+          "D": 4,
+          "E": 4,
+          "F": 4,
+          "G": 4,
+          "H": 4,
+          "I": 4,
+          "J": 4,
+          "K": 4,
+          "L": 4,
+          "M": 4,
+          "N": 4
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 5,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2,
+          "N": 2
+        }
+      ],
+      [
+        "7",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2,
+          "N": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 6,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2,
+          "N": 2
+        }
+      ],
+      [
+        "6",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 2,
+          "G": 2,
+          "H": 2,
+          "I": 2,
+          "J": 2,
+          "K": 2,
+          "L": 2,
+          "M": 2,
+          "N": 2
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 9,
+          "C": 9,
+          "D": 9,
+          "E": 9,
+          "F": 9,
+          "G": 9,
+          "H": 9,
+          "I": 9,
+          "J": 9,
+          "K": 9,
+          "L": 9,
+          "M": 9,
+          "N": 9
+        }
+      ],
+      [
+        "14",
+        {
+          "B": 2,
+          "C": 2,
+          "D": 2,
+          "E": 2,
+          "F": 11,
+          "G": 13,
+          "H": 13,
+          "I": 11,
+          "J": 11,
+          "K": 11,
+          "L": 11,
+          "M": 11,
+          "N": 15
+        }
+      ]
+    ],
+    "blocks": [
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        3,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        2
+      ],
+      [
+        5,
+        6,
+        3
+      ],
+      [
+        7,
+        7,
+        4
+      ],
+      [
+        8,
+        8,
+        5
+      ],
+      [
+        9,
+        1226,
+        6
+      ]
+    ]
+  },
+  "xl/tables/table8.xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><x:table id=\"8\" name=\"SubgroupsTable\" displayName=\"SubgroupsTable\" ref=\"B8:N1226\" headerRowCount=\"1\" totalsRowCount=\"0\" totalsRowShown=\"0\" xmlns:x=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><x:autoFilter ref=\"B8:N1226\" /><x:tableColumns count=\"13\"><x:tableColumn id=\"1\" name=\"Location\" /><x:tableColumn id=\"2\" name=\"Region\" /><x:tableColumn id=\"3\" name=\"Age\" /><x:tableColumn id=\"4\" name=\"Gender\" /><x:tableColumn id=\"5\" name=\"N\" /><x:tableColumn id=\"6\" name=\"Agree %\" /><x:tableColumn id=\"7\" name=\"Strong %\" /><x:tableColumn id=\"8\" name=\"Agree n\" /><x:tableColumn id=\"9\" name=\"Strong n\" /><x:tableColumn id=\"10\" name=\"Base n\" /><x:tableColumn id=\"11\" name=\"DK cells\" /><x:tableColumn id=\"12\" name=\"Countries\" /><x:tableColumn id=\"13\" name=\"Score\" /></x:tableColumns><x:tableStyleInfo name=\"TableStyleLight1\" showFirstColumn=\"0\" showLastColumn=\"0\" showRowStripes=\"0\" showColumnStripes=\"0\" /></x:table>",
+  "_rels/.rels": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"/xl/workbook.xml\" Id=\"R02d16b9a0d2048de\" /></Relationships>",
+  "xl/_rels/workbook.xml.rels": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"/xl/styles.xml\" Id=\"R0f97e5ab9aaa4298\" /><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme\" Target=\"/xl/theme/theme1.xml\" Id=\"R76b8bc20b164469d\" /><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings\" Target=\"/xl/sharedStrings.xml\" Id=\"Rdcbbdd2831974b05\" /><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"/xl/worksheets/sheet1.xml\" Id=\"Rd08d0f2cd47e4fb1\" /><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"/xl/worksheets/sheet2.xml\" Id=\"R30db3c3c55974726\" /><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"/xl/worksheets/sheet3.xml\" Id=\"Red4c003d6e0d4550\" /><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"/xl/worksheets/sheet4.xml\" Id=\"R4355133f7c5343d3\" /><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"/xl/worksheets/sheet5.xml\" Id=\"R6f3ddeec40dd4525\" /><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"/xl/worksheets/sheet6.xml\" Id=\"R63dd5fce601e4569\" /><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"/xl/worksheets/sheet7.xml\" Id=\"Rf420f00cedd64572\" /><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"/xl/worksheets/sheet8.xml\" Id=\"Ra9370a0364084560\" /><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"/xl/worksheets/sheet9.xml\" Id=\"R798e33c4dd654499\" /></Relationships>",
+  "xl/worksheets/_rels/sheet2.xml.rels": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/table\" Target=\"/xl/tables/table1.xml\" Id=\"Rbb01a1fb0f3846e2\" /></Relationships>",
+  "xl/worksheets/_rels/sheet3.xml.rels": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/table\" Target=\"/xl/tables/table2.xml\" Id=\"R8a57ae4245fd4c12\" /></Relationships>",
+  "xl/worksheets/_rels/sheet4.xml.rels": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/table\" Target=\"/xl/tables/table3.xml\" Id=\"R259b9c8f61704dbd\" /></Relationships>",
+  "xl/worksheets/_rels/sheet5.xml.rels": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/table\" Target=\"/xl/tables/table4.xml\" Id=\"R08ec9e1a282745a4\" /></Relationships>",
+  "xl/worksheets/_rels/sheet6.xml.rels": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/table\" Target=\"/xl/tables/table5.xml\" Id=\"R496af35d60cf41ba\" /></Relationships>",
+  "xl/worksheets/_rels/sheet7.xml.rels": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/table\" Target=\"/xl/tables/table6.xml\" Id=\"Rca6841a2636b40d6\" /></Relationships>",
+  "xl/worksheets/_rels/sheet8.xml.rels": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/table\" Target=\"/xl/tables/table7.xml\" Id=\"R62caf23fc02e4305\" /></Relationships>",
+  "xl/worksheets/_rels/sheet9.xml.rels": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/table\" Target=\"/xl/tables/table8.xml\" Id=\"R25312d889705417c\" /></Relationships>",
+  "[Content_Types].xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\" /><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\" /><Override PartName=\"/xl/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml\" /><Override PartName=\"/xl/theme/theme1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.theme+xml\" /><Override PartName=\"/xl/sharedStrings.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml\" /><Override PartName=\"/xl/worksheets/sheet1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\" /><Override PartName=\"/xl/worksheets/sheet2.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\" /><Override PartName=\"/xl/tables/table1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml\" /><Override PartName=\"/xl/worksheets/sheet3.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\" /><Override PartName=\"/xl/tables/table2.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml\" /><Override PartName=\"/xl/worksheets/sheet4.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\" /><Override PartName=\"/xl/tables/table3.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml\" /><Override PartName=\"/xl/worksheets/sheet5.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\" /><Override PartName=\"/xl/tables/table4.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml\" /><Override PartName=\"/xl/worksheets/sheet6.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\" /><Override PartName=\"/xl/tables/table5.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml\" /><Override PartName=\"/xl/worksheets/sheet7.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\" /><Override PartName=\"/xl/tables/table6.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml\" /><Override PartName=\"/xl/worksheets/sheet8.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\" /><Override PartName=\"/xl/tables/table7.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml\" /><Override PartName=\"/xl/worksheets/sheet9.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\" /><Override PartName=\"/xl/tables/table8.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml\" /></Types>"
+}
