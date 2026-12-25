@@ -11,7 +11,8 @@ mi_get <- function(d) {
   stopifnot(nrow(d) == 32787L, !anyNA(d$ID), !anyDuplicated(d$ID),
             all(x[!mask] %in% 1:4), sum(mask) == 3234L,
             sum(rowSums(mask) > 0L) == 2712L, all(rowSums(mask) <= 2L),
-            all(d$Age >= 18 & d$Age <= 84), length(unique(d$Country)) == 50L)
+            all(d$Age >= 18 & d$Age <= 84), length(unique(d$Country)) == 50L,
+            "Valid" %in% names(d), all(d$Valid == rowSums(!mask)))
   stopifnot(all(c("DK","Blank","Eligible","Yes","AgeOK") %in% names(d)),
             all(d$DK == rowSums(mask)), all(d$Blank == 0), all(d$Eligible & d$Yes & d$AgeOK))
   z <- d[mi_items]
@@ -68,6 +69,80 @@ mi_distribution <- function(x, country, fill, is_imputed) {
   ret$pct <- ifelse(ret$denominator > 0, 100 * ret$Freq / ret$denominator, NA_real_)
   ret
 }
+# A checkpoint contains private data. Use an atomic rename on the same
+# filesystem so an interrupted write cannot destroy the last good iteration.
+mi_save_private <- function(object, path) {
+  tmp <- tempfile("mi-", tmpdir=dirname(path))
+  on.exit(unlink(tmp), add=TRUE)
+  saveRDS(object, tmp)
+  if (!file.rename(tmp, path)) stop("Cannot save private file ", path)
+}
+
+mi_validate_fit <- function(imp, options, target, on_events) {
+  ev <- imp$loggedEvents
+  if (!is.null(ev)) {
+    on_events(ev)
+    if (target == "polr" && any(grepl("fallback|multinom", unlist(ev), ignore.case=TRUE)))
+      stop("mice logged a fallback from ordinal regression. Inspect events before pooling.")
+  }
+  if (!identical(imp$method, options$method))
+    stop("An item changed method. Review the event log.")
+  stopifnot(inherits(imp,"mids"), imp$m == options$m, imp$seed == options$seed,
+            identical(imp$data, options$data), identical(unname(imp$where),unname(options$where)),
+            length(imp$lastSeedValue) > 0L, is.finite(imp$iteration),
+            imp$iteration >= 1, imp$iteration <= options$maxit)
+}
+
+# mice 3.17 uses qr$coef for qr$coefficients in estimice(). With the project's
+# partial-match diagnostics enabled this can crowd out substantive warnings.
+mi_sample <- function(sampler, args) {
+  withCallingHandlers(do.call(sampler,args), warning=function(w) {
+    if (identical(conditionCall(w),quote(qr$coef)) &&
+        identical(conditionMessage(w),"partial match of 'coef' to 'coefficients'"))
+      invokeRestart("muffleWarning")
+  })
+}
+
+# Advance one complete sweep through all chains at a time. mice.mids restores
+# the saved RNG state. Pass the method-specific arguments on every continuation.
+mi_fit <- function(options, method, ids, checkpoint, on_events) {
+  extras <- if (method == "pmm") list(donors=5L, matchtype=1L) else
+    list(polr.to.loggedEvents=TRUE, nnet.MaxNWts=5000L)
+  versions <- vapply(c("mice","MASS","nnet"), function(p)
+    as.character(utils::packageVersion(p)), character(1))
+  key <- list(ids=ids, settings=options[setdiff(names(options), c("data","where","printFlag"))],
+              extras=extras, R=R.version.string, packages=versions, RNG=RNGkind(),
+              contrasts=getOption("contrasts"))
+  imp <- NULL
+  if (file.exists(checkpoint)) {
+    saved <- readRDS(checkpoint)
+    if (!identical(key, saved$key) || !identical(saved$imp$data,options$data))
+      stop("Checkpoint data or settings differ. Preserve this run and use a fresh worktree.")
+    imp <- saved$imp
+    rm(saved)
+    mi_validate_fit(imp, options, method, on_events)
+    message("Resuming ", method, " after iteration ", imp$iteration, " of ", options$maxit)
+  }
+  while (is.null(imp) || imp$iteration < options$maxit) {
+    completed <- if (is.null(imp)) 0L else imp$iteration
+    if (is.null(imp)) {
+      start <- options
+      start$maxit <- 1L
+      imp <- mi_sample(mice::mice, c(start,extras))
+    } else {
+      imp <- mi_sample(mice::mice.mids, c(list(obj=imp, maxit=1L,
+                                               printFlag=options$printFlag),extras))
+    }
+    # Avoid nesting the entire previous mids object in every recorded call.
+    imp$call <- match.call()
+    stopifnot(imp$iteration == completed + 1L)
+    mi_validate_fit(imp, options, method, on_events)
+    mi_save_private(list(key=key,imp=imp), checkpoint)
+    message("Saved ",method," iteration ",imp$iteration," of ",options$maxit)
+  }
+  imp
+}
+
 mi_run <- function(method) {
   stopifnot(method %in% c("polr", "pmm"))
   need("mice")
@@ -92,30 +167,25 @@ mi_run <- function(method) {
     stop("This analysis already exists. Archive the folder or choose more iterations before rerunning.")
   seed <- if (method=="polr") 20261225L else 20261226L
   save_table(data.frame(method, m=20, iters, seed, R=R.version.string,
-                        mice=as.character(utils::packageVersion("mice"))), "settings")
+                        mice=as.character(utils::packageVersion("mice")),
+                        eligible_n=nrow(d), countries=length(unique(d$Country)),
+                        imputed_cells=sum(fill), checkpoint_every=1L), "settings")
   save_table(data.frame(outcome=rownames(pm), pm, row.names=NULL), "predictors_planned")
   # No ID, survey weights, LLM scores or derived endorsements enter any imputation model.
   # PMM uses numeric responses; polr uses ordered factors. Keep the trials separate.
   opts <- list(data=input, method=meth, predictorMatrix=pm, where=is.na(input),
                m=20L, maxit=iters, seed=seed, printFlag=TRUE)
-  if (method=="pmm") {
-    opts$donors <- 5L
-    opts$matchtype <- 1L
-  } else {
-    opts$polr.to.loggedEvents <- TRUE
-    opts$nnet.MaxNWts <- 5000L
-  }
-  imp <- do.call(mice::mice, opts)
-  saveRDS(list(ids=d$ID, imp=imp), outpath(paste0(tag, "imputations_private.rds")))
+  checkpoint <- cache(paste0("mi_",method,"_m20_iter",iters))
+  imp <- mi_fit(opts, method, d$ID, checkpoint, function(ev) save_table(ev,"events"))
+  stopifnot(imp$iteration == iters, all(is.finite(imp$chainMean[mi_items,,,drop=FALSE])),
+            all(is.finite(imp$chainVar[mi_items,,,drop=FALSE])))
+  mi_save_private(list(ids=d$ID, imp=imp), outpath(paste0(tag, "imputations_private.rds")))
   save_table(data.frame(outcome=rownames(imp$predictorMatrix),
                         imp$predictorMatrix, row.names=NULL), "predictors_used")
   ev <- imp$loggedEvents
   if (is.null(ev)) ev <- data.frame(note="No events logged by mice")
   save_table(ev, "events")
   if (!is.null(imp$loggedEvents)) warning("Review all imputation events, including any predictor exclusions.")
-  if (method=="polr" && any(grepl("fallback|multinom", unlist(ev), ignore.case=TRUE)))
-    stop("mice logged a fallback from ordinal regression. Inspect events before pooling.")
-  if (any(imp$method[mi_items] != method)) stop("An item changed method. Review the event log.")
   pdf(outpath(paste0(tag, "traces.pdf")), width=11, height=8)
   tryCatch({
     par(mfrow=c(3,2), mar=c(3.5,4,3,1))
@@ -191,6 +261,19 @@ mi_run <- function(method) {
                variance=ps$t, se=se, df=ps$df, low=ps$qbar-delta, high=ps$qbar+delta,
                m=ps$m, iterations=iters, seed=seed)
   })
-  save_table(do.call(rbind, summary), "pooled")
+  pooled <- do.call(rbind, summary)
+  stopifnot(all(is.finite(pooled$pooled)),all(is.finite(pooled$se)),nrow(paired_mean)==50L,
+            sum(paired_mean$N)==32787L, all(paired_mean$Strong_n<=paired_mean$Agree_n),
+            all(paired_mean$Agree_n<=paired_mean$N))
+  save_table(data.frame(method, eligible_n=nrow(d), complete_n=sum(complete.cases(raw)),
+    partial_n=sum(rowSums(fill)>0L), observed_cells=sum(!fill), imputed_cells=sum(fill),
+    countries=nrow(paired_mean), imputations=imp$m, iterations=imp$iteration,
+    events=NROW(imp$loggedEvents), ordinal_fallbacks=if (method=="polr") 0L else NA_integer_,
+    observed_unchanged=TRUE), "validation")
+  # M4H uses pooled.csv as the completion marker. Publish it last.
+  tmp <- tempfile("pool-",tmpdir=dirname(outpath(paste0(tag,"pooled.csv"))))
+  on.exit(unlink(tmp), add=TRUE)
+  write.csv(pooled,tmp,fileEncoding="UTF-8",row.names=FALSE,na="")
+  if (!file.rename(tmp,outpath(paste0(tag,"pooled.csv")))) stop("Cannot save pooled estimates.")
   message("Review events, trace plots and observed versus imputed frequencies in ", tag)
 }
