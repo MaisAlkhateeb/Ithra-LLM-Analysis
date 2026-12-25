@@ -34,6 +34,7 @@ R/04x_models.R
 R/05_ordinal_functions.R
 R/05a_psychometrics.R
 R/05b_country_cfa.R
+R/05c_invariance.R
 R/06a_associations.R
 R/06b_R9_R12.R
 R/06c_country_bootstrap.R
@@ -65,6 +66,7 @@ R/08k_item_revision.R
 R/08l_item_comparison.R
 R/08m_mask_ppc.R
 R/08n_joint.R
+R/08o_verify_refits.R
 R/09_overview.R
 R/09_report.R
 R/09_tables.R
@@ -74,8 +76,11 @@ R/import.R
 R/stream.R
 server/publish.sh
 server/start.sh
+server/refit.sh
 server/stage.slurm
 tests/check.R
+tests/mi_fresh.R
+tests/invariance.R
 tests/paired.R
 tests/hierarchical.R
 tests/threshold.R
