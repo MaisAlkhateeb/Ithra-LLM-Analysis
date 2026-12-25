@@ -16,6 +16,11 @@ local({
     verify = "../tests/paired",
     M4E = "05a_psychometrics",
     CFA = "05b_country_cfa",
+    "refit-check" = c("../tests/mi_fresh","../tests/invariance"),
+    "inv-configural" = "05c_invariance",
+    "inv-thresholds" = "05c_invariance",
+    "inv-loadings" = "05c_invariance",
+    "refit-verify" = "08o_verify_refits",
     M4F = c("06a_associations","06b_R9_R12"),
     bootstrap = "06c_country_bootstrap",
     figures = "06d_figures",
@@ -65,6 +70,7 @@ local({
       message("Running ",stage,"  ",path)
       source(path, local=.GlobalEnv, encoding="UTF-8")
     }
+    if (startsWith(stage,"inv-")) inv_run(stage)
     if (stage=="bayes-1b") {
       strong_fit()
       strong_fit(holdout=TRUE)

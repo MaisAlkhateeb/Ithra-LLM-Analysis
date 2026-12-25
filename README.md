@@ -141,6 +141,19 @@ The item and four-of-six comparisons implement the prevalence definitions propos
 - Ordinal MICE and predictive mean matching run independently. Each uses 20 imputations with at least 20 iterations. Only the one or two DK cells per eligible partial respondent are imputed. Original eligibility stays fixed. Inspect diagnostic traces and events. Imputation assumes conditional missingness at random. DK may represent genuine uncertainty. M4H compares observed estimates with available runs. Equal-country paired results are averages of point estimates across completions. The separate Rubin-pooled respondent estimates use country-clustered variance.
 - `adjusted` fits parallel models for gender differences. Logistic fits cover both agreement definitions at item and four-of-six level. A linear fit estimates the difference in the mean rating. The age spline, country indicators and country-clustered standard errors are held fixed. Holm adjustments cover 15 comparisons per weighting approach. These conditional associations have a different interpretation from equal-country prevalence. M4E and M4F retain their original unweighted psychometric and correlation analyses.
 
+## Fresh cohort refits
+
+For ordinal MICE, PMM and both constrained measurement models, use the
+[server refit instructions](docs/server.md#refit-imputation-and-measurement-invariance-on-the-eligible-cohort).
+In a fresh clone with the original workbooks linked under `input/`, run
+`Rscript --vanilla install.R import impute cfa` and then `bash server/refit.sh start`.
+Check with `bash server/refit.sh status`. This workflow fits both imputations
+on the 32,787 eligible users and refits the configural, equal-threshold and
+equal-threshold-plus-loading models on available ordinal responses in the
+same cohort. It stores checkpoints privately and verifies the aggregate
+tables before packaging them. The separate legacy `CFA` stage uses the
+30,075 complete cases.
+
 ## Full analysis
 
 Run the two original survey workbooks from RStudio by opening `Ithra.Rproj` and sourcing `start.R` for the extracts and missingness review. Use the [server instructions](docs/server.md) for package installation, Slurm and optional jobs.
