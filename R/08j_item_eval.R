@@ -7,13 +7,18 @@ iv_predict <- function(d,P,endpoint) {
   r <- rowSums(rated)
   stopifnot(endpoint %in% c("1A","1B"), !anyNA(d$Country), !anyNA(g), length(d$Valid)==nrow(d),
     !anyDuplicated(dimnames(P)[[1]]), all(x[rated] %in% 1:4), all(r %in% 4:6),
-    identical(dim(P),c(length(unique(g)),64L,3L)), all(P>=0),
+    dim(P)[1]==length(unique(g)),dim(P)[2]==64L,dim(P)[3] %in% c(3L,22L), all(P>=0),
     max(abs(apply(P,c(1,3),sum)-1))<1e-8, all(d$Valid==r))
   y <- if(endpoint=="1B") x==4 else x>=3
   k <- rowSums(y,na.rm=TRUE)
   pat <- as.matrix(expand.grid(rep(list(0:1),6)))
   # Select the correct country's joint distribution at the actual answer count.
-  Q <- matrix(aperm(P,c(1,3,2)),ncol=64)[g+dim(P)[1]*(r-4),,drop=FALSE]
+  gr <- r-4L
+  if(dim(P)[3]==22L) {
+    stopifnot(identical(dimnames(P)[[3]],as.character(which(rowSums(pat)>=4)-1L)))
+    gr <- match(drop(rated%*%2^(0:5)),as.integer(dimnames(P)[[3]]))-1L
+  }
+  Q <- matrix(aperm(P,c(1,3,2)),ncol=64)[g+dim(P)[1]*gr,,drop=FALSE]
   p <- Q %*% pat
   p[!rated] <- NA_real_
   # Sum over all completions of DK before taking logs. Counts and the threshold
@@ -31,7 +36,7 @@ iv_predict <- function(d,P,endpoint) {
 }
 
 iv_evaluate <- function(d,P,out,endpoint,version,original_root) {
-  stopifnot(dir.exists(out),version %in% c("v2","v3"),nrow(d)==6560L,
+  stopifnot(dir.exists(out),version %in% c("v2","v3","v4"),nrow(d)==6560L,
             length(d$ID)==nrow(d),!anyNA(d$ID),!anyDuplicated(d$ID))
   z <- iv_predict(d,P,endpoint)
   # Accept the original pipeline layout or the archived aggregate export.

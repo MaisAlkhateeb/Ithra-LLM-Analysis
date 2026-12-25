@@ -11,8 +11,8 @@ iv_root <- function() file.path("output","M4G","extensions")
 iv_diag <- function(fits,dat,split,out) {
   X <- do.call(rbind,lapply(fits,function(f) f$draws))
   stopifnot(length(fits)==4L,nrow(X)==8000L,all(is.finite(X)))
-  scales <- exp(X[,7:9])
-  colnames(scales) <- c("sd_country","sd_item_country","sd_person")
+  scales <- exp(X[,if(dat$version=="v4") 7:8 else 7:9])
+  colnames(scales) <- c("sd_country","sd_item_country","sd_person")[seq_len(ncol(scales))]
   pars <- cbind(X,scales)
   if (dat$version=="v3") {
     slopes <- exp(X[,grep("^contrast",colnames(X))]%*%t(iv_C))
@@ -79,17 +79,20 @@ iv_run <- function(endpoint,version,original_root=file.path("output","M4G")) {
                                                "holdout_scores.csv","holdout_items.csv")))
   absent <- need_files[!file.exists(need_files)]
   if(length(absent)) stop("Missing original bayes-four outputs. Restore ",paste(absent,collapse=", "))
-  if(version=="v2") hh_compile() else iv3_compile()
+  joint <- version=="v4"
+  if(joint) iv4_compile() else if(version=="v2") hh_compile() else iv3_compile()
   out <- file.path(iv_root(),endpoint,version)
   for(split in c("full","train")) {
-    dat <- iv_data(if(split=="full") d else s$train,endpoint,version)
+    pop <- if(split=="full") d else s$train
+    dat <- if(joint) iv4_data(pop,endpoint) else iv_data(pop,endpoint,version)
     folder <- file.path(out,split)
     fits <- iv_fit(dat,split,folder,workers)
     X <- iv_diag(fits,dat,split,folder)
-    draw <- iv_distribution(dat,X)
+    draw <- if(joint) iv4_distribution(dat,X) else iv_distribution(dat,X)
     if(split=="full") {
       message("Replicating country cells, endorsement counts and item pairs.")
-      pc <- iv_ppc(d,draw,nrow(X),folder,endpoint,version)
+      pc <- if(joint) iv4_ppc(d,draw,nrow(X),folder,endpoint) else
+        iv_ppc(d,draw,nrow(X),folder,endpoint,version)
       print(pc,row.names=FALSE)
       tails <- c(pc$posterior_predictive_tail,pc$count_predictive_tail)
       if(any(tails<.025 | tails>.975)) warning("Extreme predictive discrepancy for ",endpoint,

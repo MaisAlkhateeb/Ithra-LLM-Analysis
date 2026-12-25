@@ -120,7 +120,8 @@ iv_fit <- function(dat,split,folder,workers=1L) {
   stopifnot(split %in% c("full","train"),workers %in% 1:4)
   dir.create(folder,recursive=TRUE,showWarnings=FALSE,mode="0700")
   seeds <- 20270500L+100L*(dat$version=="v3")+20L*(dat$endpoint=="1B")+10L*(split=="train")+1:4
-  label <- c(paste0("mu_",items),"log_sd_country","log_sd_item_country","log_sd_person",
+  if(dat$version=="v4") seeds <- seeds+200L
+  label <- if(dat$version=="v4") dat$labels else c(paste0("mu_",items),"log_sd_country","log_sd_item_country","log_sd_person",
              c(outer(dat$countries,items,paste,sep="_")),"answered_4","answered_5",
              if(dat$version=="v3") paste0("contrast",1:5))
   spec <- list(version="availability-1",data=dat,seeds=seeds,kept=2000L,warmup=2000L)
@@ -138,7 +139,7 @@ iv_fit <- function(dat,split,folder,workers=1L) {
   for (k in present) invisible(load_chain(k))
   todo <- setdiff(1:4,present)
   if (length(todo)) {
-    p <- iv_pilot(dat)
+    p <- if(dat$version=="v4") iv4_pilot(dat) else iv_pilot(dat)
     write.csv(data.frame(gradient_error=p$gradient_error,grid_error=p$grid_error,
                          warmup=spec$warmup,retained=spec$kept,chains=4L),
               file.path(folder,"pilot.csv"),row.names=FALSE)

@@ -9,7 +9,7 @@ iv_compare <- function(original_root=file.path("output","M4G")) {
     cell <- subset(old,outcome==id & check=="country_item")
     cnt <- subset(old,outcome==id & check=="endorsement_count")
     stopifnot(nrow(cell)==1L,nrow(cnt)==1L,cell$cells==300L,cnt$cells==18L)
-    for (v in c("v2","v3")) {
+    for (v in c("v2","v3","v4")) {
       read <- function(name) {
         x <- csv_in(file.path(iv_root(),id,v,paste0(name,".csv")))
         if("endpoint" %in% names(x)) stopifnot(all(x$endpoint==id),all(x$version==v))
@@ -37,8 +37,6 @@ iv_compare <- function(original_root=file.path("output","M4G")) {
          p$cells_outside,p$posterior_predictive_tail,p$count_bins_outside,
          p$count_predictive_tail,p$pairs_outside)
       if (v=="v2") {
-        s2 <- s
-        e2 <- e
         perf <- rbind(performance("original",s$brier_original[1],s$logp_original[1],NA_real_,
           e$brier_original[1],e$logp_original[1],cell$outside,cell$tail,
           cnt$outside,cnt$tail,NA_integer_),perf)
@@ -50,17 +48,26 @@ iv_compare <- function(original_root=file.path("output","M4G")) {
           b <- paired_change(s$country[-1],w[keep],n[keep],(x$brier-y$brier)[keep],(x$logp-y$logp)[keep])
           stopifnot(abs(b$delta_brier-(x$brier[1]-y$brier[1]))<1e-10,
                     abs(b$delta_logp-(x$logp[1]-y$logp[1]))<1e-10)
-          data.frame(endpoint=id,version=v,target=target,comparison=paste("v3 minus v2",id),b)
+          data.frame(endpoint=id,version=v,target=target,comparison=paste(v,"minus",y$version[1],id),b)
         }
         stopifnot(identical(e$group[e$level=="country"],s$country[-1]))
         changes <- rbind(changes,
           diff_row("rating_brier_joint_logp",s,s2,s$country!="Overall",s$ratings,s$participants),
           diff_row("four_or_more",e,e2,e$level=="country",e$n,e$n))
       }
+      # Adjacent revisions, always compared on exactly the same split.
+      s2 <- s
+      e2 <- e
+      counts <- read("holdout_counts")
+      stopifnot(nrow(counts)==18L,sum(counts$observed_n)==6560L,
+                abs(sum(counts$predicted_n)-6560)<1e-5)
+      counts$gap_pp <- 100*(counts$predicted_n-counts$observed_n)/counts$participants
+      perf$count_tv_pct <- ifelse(perf$version=="original",NA_real_,
+        50*sum(abs(counts$predicted_n-counts$observed_n))/sum(counts$observed_n))
       pairs$gap_pp <- 100*(pairs$fitted_n-pairs$observed_n)/pairs$valid_n
       tables[[paste(id,v)]] <- list(performance=perf,paired_changes=changes,
         diagnostics=diag,calibration=e[e$level!="country",],items=read("holdout_items"),
-        pairs=data.frame(endpoint=id,version=v,pairs),counts=read("holdout_counts"))
+        pairs=data.frame(endpoint=id,version=v,pairs),counts=counts)
     }
   }
   out <- file.path(iv_root(),"comparison")
