@@ -18,12 +18,13 @@ if [[ $# -eq 0 ]]; then set -- prepare; fi
 jobs=()
 for s in "$@"; do
   case "$s" in
+    invariance) jobs+=(inv-configural inv-thresholds inv-loadings) ;;
     prepare) jobs+=(M4A M4B Excel M4C check) ;;
     item-revisions) jobs+=(item-check item-v2-1a item-v2-1b item-v3-1a item-v3-1b item-v4-1a item-v4-1b item-compare) ;;
     bayes-four) jobs+=(bayes-check bayes-1a bayes-1b bayes-2a bayes-2b bayes-compare) ;;
     paired) jobs+=(M4A M4B models verify workbook) ;;
     observed) jobs+=(M4D verify workbook M4E M4F bootstrap figures M4G M4H tables report) ;;
-    item-check|item-v2-1a|item-v2-1b|item-v3-1a|item-v3-1b|item-v4-1a|item-v4-1b|item-compare|workbook|models|verify|adjusted|M4A|M4B|Excel|M4C|MI-ordinal|MI-pmm|M4D|comparison|weights|M4E|CFA|M4F|bootstrap|figures|M4G|bayes|bayes-check|bayes-full|posterior-full|bayes-holdout|bayes-1a|bayes-1b|bayes-2a|bayes-2b|bayes-compare|M4H|posterior|mixed|mi-plot|tables|report|check) jobs+=("$s") ;;
+    item-check|item-v2-1a|item-v2-1b|item-v3-1a|item-v3-1b|item-v4-1a|item-v4-1b|item-compare|workbook|models|verify|adjusted|M4A|M4B|Excel|M4C|MI-ordinal|MI-pmm|M4D|comparison|weights|M4E|CFA|refit-check|inv-configural|inv-thresholds|inv-loadings|refit-verify|M4F|bootstrap|figures|M4G|bayes|bayes-check|bayes-full|posterior-full|bayes-holdout|bayes-1a|bayes-1b|bayes-2a|bayes-2b|bayes-compare|M4H|posterior|mixed|mi-plot|tables|report|check) jobs+=("$s") ;;
     *) echo "Unknown stage $s. See README.md" >&2; exit 2 ;;
   esac
 done
