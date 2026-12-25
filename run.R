@@ -28,6 +28,12 @@ local({
     "bayes-2a" = "07i_threshold",
     "bayes-2b" = "07i_threshold",
     "bayes-compare" = "08h_prediction",
+    "item-check" = c("../tests/slopes","../tests/item_revision"),
+    "item-v2-1a" = "08k_item_revision",
+    "item-v2-1b" = "08k_item_revision",
+    "item-v3-1a" = "08k_item_revision",
+    "item-v3-1b" = "08k_item_revision",
+    "item-compare" = "08l_item_comparison",
     "bayes-full" = "07f_bayes_fit",
     "posterior-full" = "08f_hierarchical_checks",
     "bayes-holdout" = "08g_hierarchical_holdout",
@@ -63,6 +69,9 @@ local({
     }
     if (stage %in% c("bayes-2a","bayes-2b")) threshold_run(toupper(sub("bayes-","",stage,fixed=TRUE)))
     if (stage=="bayes-compare") compare_four()
+    if (grepl("^item-v[23]-1[ab]$",stage))
+      iv_run(toupper(substr(stage,9,10)),substr(stage,6,7))
+    if (stage=="item-compare") iv_compare()
     log <- c(paste("Completed", stage),paste("Started", format(t0,tz="UTC",usetz=TRUE)),
              paste("Finished",format(Sys.time(),tz="UTC",usetz=TRUE)),capture.output(sessionInfo()))
     writeLines(log, file.path("output/run_info",paste0(stage,".txt")))
